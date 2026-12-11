@@ -1,10 +1,9 @@
 # Images
 
-Put your photos and logo here. The home page has spots ready for:
+Photos and logo used on the home page:
 
-- `logo.png` : your AliveMath logo (header)
-- `kateryna.jpg` : your main photo (top of the page)
-- `kateryna-story.jpg` : your second photo (next to "Why I do this")
-- `share.jpg` : the picture shown when someone shares the link (1200 x 630)
+- `AliveMath_logo_half_circle_header.jpeg` : logo in the header (a smaller copy of `AliveMath_logo_half_circle.jpeg`)
+- `kn_white_sweater.jpeg` : main photo (top of the page)
+- `kn_thumbs_up.jpeg` : second photo (next to "Why I do this")
 
-In `index.html`, look for the text in [square brackets]. Each one says which line to change.
+To change a photo: put the new file in this folder, then in `index.html` change the file name in the matching `<img src="images/...">` line.
