@@ -146,6 +146,15 @@
           <figure class="growth-chart" role="img" aria-label="AliveMath revenue by year, starting May 2022: Year 2 is 12 times Year 1, and Year 3 is higher again">
             <figcaption>AliveMath revenue by year, starting May 2022</figcaption>
             <div class="bars">
+              <!-- Trend arrow going up -->
+              <svg class="trend-arrow" viewBox="0 0 300 100" aria-hidden="true">
+                <defs>
+                  <marker id="arrow-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#555"></path>
+                  </marker>
+                </defs>
+                <line x1="35" y1="82" x2="285" y2="4" stroke="#555" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-head)"></line>
+              </svg>
               <div class="bar-col"><div class="bar" style="height: 7%"></div><span>Year 1</span></div>
               <div class="bar-col"><span class="bar-tag">12x</span><div class="bar bar-hi" style="height: 85%"></div><span>Year 2</span></div>
               <div class="bar-col"><div class="bar" style="height: 100%"></div><span>Year 3</span></div>

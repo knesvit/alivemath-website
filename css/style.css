@@ -270,7 +270,8 @@ p + p { margin-top: 14px; }
 /* ---------- About page: 12x growth chart ---------- */
 .growth-chart { margin-top: 24px; background: var(--warm-white); border-radius: var(--radius); padding: 20px 24px 16px; }
 .growth-chart figcaption { font-size: 0.95rem; color: var(--muted); margin-bottom: 12px; }
-.bars { display: flex; align-items: flex-end; gap: 24px; height: 180px; border-bottom: 2px solid #C9D3DE; }
+.bars { display: flex; align-items: flex-end; gap: 24px; aspect-ratio: 3 / 1; position: relative; border-bottom: 2px solid #C9D3DE; }
+.trend-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 1; pointer-events: none; }
 .bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
 .bar { width: 100%; max-width: 90px; background: var(--teal); border-radius: 8px 8px 0 0; }
 .bar-hi { background: var(--orange); }
