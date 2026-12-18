@@ -231,6 +231,37 @@ p + p { margin-top: 14px; }
   align-items: center;
 }
 .story strong { color: var(--dark-teal); }
+.story .text-link { display: inline-block; margin-top: 16px; }
+
+/* ---------- About page: bookkeeper / CFO / me ---------- */
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.role {
+  background: var(--warm-white);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  border-top: 5px solid #D9DEE4;
+}
+.role p { color: var(--muted); }
+.role-me { background: var(--white); border-top-color: var(--orange); box-shadow: 0 8px 30px rgba(12, 152, 168, 0.12); }
+.role-me p { color: var(--text); font-weight: 600; }
+
+/* ---------- About page: big numbers ---------- */
+.stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+.stat {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--warm-white);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.story .stat { background: var(--warm-white); }
+.section:not(.story) .stat { background: var(--white); }
+.stat-num { display: block; font-size: 2.2rem; font-weight: 800; color: var(--orange); line-height: 1.1; white-space: nowrap; }
+.stat-label { display: block; margin-top: 6px; color: var(--muted); font-size: 0.95rem; }
+
+/* Current page in the menu */
+.site-nav a[aria-current="page"] { color: var(--teal); }
 
 /* ---------- Final call to action ---------- */
 .cta { background: var(--teal); }
@@ -284,6 +315,10 @@ p + p { margin-top: 14px; }
   .hero-inner, .story-inner { grid-template-columns: 1fr; gap: 36px; }
   .hero-photo, .story-photo { max-width: 380px; }
   .cards { grid-template-columns: 1fr; }
+  .roles { grid-template-columns: 1fr; }
+  .stats { gap: 10px; }
+  .stat { padding: 16px 8px; }
+  .stat-num { font-size: 1.7rem; }
   .steps { grid-template-columns: 1fr 1fr; }
   .offer-box { padding: 32px 24px; }
 }
