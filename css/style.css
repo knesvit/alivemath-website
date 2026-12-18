@@ -254,6 +254,8 @@ p + p { margin-top: 14px; }
 /* Medium screens: problem cards stack so each quote stays on one line */
 @media (max-width: 1000px) {
   .cards { grid-template-columns: 1fr; max-width: 620px; }
+  /* Stacked cards: the orange quote is the same size as the heading under it */
+  .card-quote { font-size: 1.2rem; }
 }
 
 /* =========================================
@@ -288,6 +290,9 @@ p + p { margin-top: 14px; }
 
 @media (max-width: 520px) {
   .steps { grid-template-columns: 1fr; }
+  /* Small phones: quote and heading match in size, and the quote stays on one line */
+  .card { padding: 28px 20px; }
+  .card-quote, .card h3 { font-size: 1.1rem; }
   .btn { width: 100%; text-align: center; }
   .site-nav .btn { width: auto; }
 }
