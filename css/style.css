@@ -363,4 +363,6 @@ p + p { margin-top: 14px; }
   /* Data Decision page: lists keep each line on one line */
   .offer-box, .fit-box { padding-left: 18px; padding-right: 18px; }
   .offer-box .checklist li, .fit-box li { font-size: 1rem; padding-left: 28px; }
+  .fit-box { padding-left: 14px; padding-right: 12px; }
+  .fit-box li { padding-left: 24px; letter-spacing: -0.01em; }
 }
