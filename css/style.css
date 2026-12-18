@@ -132,6 +132,7 @@ p + p { margin-top: 14px; }
 }
 .lead { font-size: 1.3rem; margin-bottom: 32px; }
 .small-note { margin-top: 18px; color: var(--muted); }
+.hero-note { font-size: 1.1rem; }
 
 /* Photo spots */
 .hero-photo img, .story-photo img { border-radius: var(--radius); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; box-shadow: 0 8px 30px rgba(16, 36, 61, 0.12); }
