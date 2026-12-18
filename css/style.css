@@ -136,6 +136,9 @@ p + p { margin-top: 14px; }
 
 /* Photo spots */
 .hero-photo img, .story-photo img { border-radius: var(--radius); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; box-shadow: 0 8px 30px rgba(16, 36, 61, 0.12); }
+/* Show the whole photo, in its own shape (no cropping) */
+.story-photo img.photo-full { aspect-ratio: auto; }
+
 .placeholder {
   aspect-ratio: 4 / 5;
   border: 3px dashed var(--accent);
