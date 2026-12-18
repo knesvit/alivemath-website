@@ -217,6 +217,7 @@ p + p { margin-top: 14px; }
 }
 .offer-length { font-size: 1.2rem; font-weight: 700; color: var(--dark-teal); margin-bottom: 16px; }
 .checklist { list-style: none; margin-top: 24px; }
+.offer-link { display: inline-block; margin-top: 12px; }
 .checklist li { padding-left: 34px; position: relative; margin-bottom: 12px; }
 .checklist li::before {
   content: "✓";
@@ -269,6 +270,21 @@ p + p { margin-top: 14px; }
 
 /* ---------- About page: 12x growth slide ---------- */
 .growth-img { margin-top: 24px; width: 100%; border-radius: var(--radius); border: 1px solid #E6E3DC; }
+
+/* ---------- Data Decision page: 3 months, good fit, questions ---------- */
+.steps-3 { grid-template-columns: repeat(3, 1fr); }
+.fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.fit-box { background: var(--warm-white); border-radius: var(--radius); padding: 28px 24px; border-top: 5px solid var(--teal); }
+.fit-no { border-top-color: #D9DEE4; }
+.fit-box .checklist { margin-top: 16px; }
+.crosslist { list-style: none; margin-top: 16px; }
+.crosslist li { padding-left: 34px; position: relative; margin-bottom: 12px; color: var(--muted); }
+.crosslist li::before { content: "✕"; position: absolute; left: 0; color: var(--muted); font-weight: 800; }
+.faq details { background: var(--white); border-radius: var(--radius); padding: 18px 24px; margin-bottom: 12px; box-shadow: 0 4px 18px rgba(16, 36, 61, 0.06); }
+.faq summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+.faq summary::marker { color: var(--orange); }
+.faq details p { margin-top: 10px; color: var(--muted); }
+.faq-note { margin-top: 28px; }
 
 /* ---------- Final call to action ---------- */
 .cta { background: var(--teal); }
@@ -328,6 +344,8 @@ p + p { margin-top: 14px; }
   .stat-num { font-size: 1.7rem; }
   .stat-label { font-size: 1rem; }
   .steps { grid-template-columns: 1fr 1fr; }
+  .steps-3 { grid-template-columns: 1fr; }
+  .fit { grid-template-columns: 1fr; }
   .offer-box { padding: 32px 24px; }
 }
 
@@ -338,4 +356,7 @@ p + p { margin-top: 14px; }
   .card-quote, .card h3 { font-size: 1.1rem; }
   .btn { width: 100%; text-align: center; }
   .site-nav .btn { width: auto; }
+  /* Data Decision page: lists keep each line on one line */
+  .offer-box, .fit-box { padding-left: 18px; padding-right: 18px; }
+  .offer-box .checklist li, .fit-box li { font-size: 1rem; padding-left: 28px; }
 }
