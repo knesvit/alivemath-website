@@ -285,6 +285,10 @@ p + p { margin-top: 14px; }
 .faq summary::marker { color: var(--orange); }
 .faq details p { margin-top: 10px; color: var(--muted); }
 .faq-note { margin-top: 28px; }
+/* Bigger text in "What you get" and in the good fit / not yet lists */
+.dd-get .eyebrow { font-size: 1.05rem; }
+.dd-get .checklist li, .fit-box li { font-size: 1.15rem; }
+.fit-box h3 { font-size: 1.35rem; }
 
 /* ---------- Final call to action ---------- */
 .cta { background: var(--teal); }
