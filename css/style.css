@@ -267,21 +267,8 @@ p + p { margin-top: 14px; }
 /* Current page in the menu */
 .site-nav a[aria-current="page"] { color: var(--teal); }
 
-/* ---------- About page: 12x growth chart ---------- */
-.growth-chart { margin-top: 24px; background: var(--warm-white); border-radius: var(--radius); padding: 20px 24px 16px; }
-.growth-chart figcaption { font-size: 0.95rem; color: var(--muted); margin-bottom: 12px; }
-.bars { display: flex; align-items: flex-end; gap: 24px; aspect-ratio: 3 / 2; position: relative; border-bottom: 2px solid #C9D3DE; }
-.trend-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 1; pointer-events: none; }
-.bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
-.bar { width: 100%; max-width: 90px; background: var(--teal); border-radius: 8px 8px 0 0; }
-.bar-hi { background: var(--orange); }
-.bar-col > span:last-child { position: absolute; bottom: -28px; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
-.chart-body { display: flex; align-items: center; gap: 24px; }
-.chart-big { flex: 0 0 auto; display: flex; flex-direction: column; }
-.chart-big-num { font-size: 3.6rem; font-weight: 800; color: var(--orange); line-height: 1; }
-.chart-big-label { margin-top: 8px; font-size: 1rem; white-space: nowrap; }
-.chart-body .bars { flex: 1; min-width: 0; margin-top: 24px; }
-.growth-chart .bars { margin-bottom: 30px; }
+/* ---------- About page: 12x growth slide ---------- */
+.growth-img { margin-top: 24px; width: 100%; border-radius: var(--radius); border: 1px solid #E6E3DC; }
 
 /* ---------- Final call to action ---------- */
 .cta { background: var(--teal); }
@@ -340,8 +327,6 @@ p + p { margin-top: 14px; }
   .stat { padding: 16px 8px; }
   .stat-num { font-size: 1.7rem; }
   .stat-label { font-size: 1rem; }
-  .chart-body { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .chart-body .bars { width: 100%; }
   .steps { grid-template-columns: 1fr 1fr; }
   .offer-box { padding: 32px 24px; }
 }
