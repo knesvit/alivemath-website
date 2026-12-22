@@ -271,7 +271,7 @@ p + p { margin-top: 14px; }
 /* ---------- About page: 12x growth slide ---------- */
 .growth-img { margin-top: 24px; width: 100%; border-radius: var(--radius); border: 1px solid #E6E3DC; }
 
-/* ---------- Data Decision page: 3 months, good fit, questions ---------- */
+/* ---------- Data Confidence page: 3 months, good fit, questions ---------- */
 .steps-3 { grid-template-columns: repeat(3, 1fr); }
 .fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .fit-box { background: var(--warm-white); border-radius: var(--radius); padding: 28px 24px; border-top: 5px solid var(--teal); }
@@ -370,7 +370,7 @@ p + p { margin-top: 14px; }
   .card-quote, .card h3 { font-size: 1.1rem; }
   .btn { width: 100%; text-align: center; }
   .site-nav .btn { width: auto; }
-  /* Data Decision page: lists keep each line on one line */
+  /* Data Confidence page: lists keep each line on one line */
   .offer-box, .fit-box { padding-left: 18px; padding-right: 18px; }
   .offer-box .checklist li, .fit-box li { font-size: 1rem; padding-left: 28px; }
   .fit-box { padding-left: 14px; padding-right: 12px; }
