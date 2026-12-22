@@ -297,6 +297,14 @@ p + p { margin-top: 14px; }
 .cta h2, .cta p { color: var(--white); }
 .cta p { margin-bottom: 28px; font-size: 1.15rem; }
 
+/* ---------- Video page (data-confidence.html) ---------- */
+.video-page { padding: 56px 0 80px; }
+.video-wrap { max-width: 900px; }
+.video-title { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin-bottom: 28px; }
+.video-box { border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px rgba(16, 36, 61, 0.15); }
+.video-cta { margin-top: 44px; }
+.video-cta p { color: var(--muted); font-size: 1.15rem; margin-bottom: 24px; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy); color: #C9D3DE; padding: 40px 0; font-size: 0.95rem; }
 .site-footer a { color: var(--accent); }
