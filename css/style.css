@@ -333,7 +333,8 @@ p, li, summary { text-wrap: pretty; }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy); color: #C9D3DE; padding: 40px 0; font-size: 0.95rem; }
 .site-footer a { color: var(--accent); }
-.site-footer strong { color: var(--white); }
+.site-footer strong { color: var(--white); white-space: nowrap; } /* her name and Ph.D. in Mathematics stay on one line */
+.site-footer p { text-wrap: wrap; }
 .footer-inner {
   display: flex;
   justify-content: space-between;

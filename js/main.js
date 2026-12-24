@@ -24,7 +24,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // No lonely last word: join the last two words of headings and text with a
 // non-breaking space, so one word never sits alone on the last line
 // (works in Safari, Chrome and every other browser)
-document.querySelectorAll('h1, h2, h3, p, li, summary').forEach((el) => {
+document.querySelectorAll('main h1, main h2, main h3, main p, main li, main summary').forEach((el) => {
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   let last = null;
   while (walker.nextNode()) {
