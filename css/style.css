@@ -60,6 +60,11 @@ p + p { margin-top: 14px; }
   margin-bottom: 12px;
 }
 
+/* Even line lengths in headings, no lonely last word in text (newer browsers;
+   js/main.js does the same for every browser) */
+h1, h2, h3 { text-wrap: balance; }
+p, li, summary { text-wrap: pretty; }
+
 .big-quote {
   font-size: 1.35rem;
   font-weight: 600;

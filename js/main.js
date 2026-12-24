@@ -20,3 +20,18 @@ if (toggle && nav) {
 
 // Footer year updates by itself every year
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// No lonely last word: join the last two words of headings and text with a
+// non-breaking space, so one word never sits alone on the last line
+// (works in Safari, Chrome and every other browser)
+document.querySelectorAll('h1, h2, h3, p, li, summary').forEach((el) => {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let last = null;
+  while (walker.nextNode()) {
+    if (walker.currentNode.nodeValue.trim()) last = walker.currentNode;
+  }
+  if (!last) return;
+  const text = last.nodeValue.replace(/\s+$/, '');
+  const i = text.lastIndexOf(' ');
+  if (i > 0) last.nodeValue = text.slice(0, i) + '\u00A0' + text.slice(i + 1) + last.nodeValue.slice(text.length);
+});
