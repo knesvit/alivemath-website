@@ -325,7 +325,9 @@ p, li, summary { text-wrap: pretty; }
 /* ---------- Video page (data-confidence.html) ---------- */
 .video-page { padding: 56px 0 80px; }
 .video-wrap { max-width: 900px; }
-.video-title { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin-bottom: 28px; }
+.video-title { font-size: clamp(1.8rem, 4.5vw, 2.2rem); margin-bottom: 28px; }
+/* Computer: the video title stays on one line */
+@media (min-width: 1000px) { .video-title { white-space: nowrap; } }
 .video-box { border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px rgba(16, 36, 61, 0.15); }
 .video-cta { margin-top: 44px; }
 .video-cta p { color: var(--muted); font-size: 1.15rem; margin-bottom: 24px; }
