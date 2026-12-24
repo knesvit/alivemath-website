@@ -207,6 +207,24 @@ p + p { margin-top: 14px; }
   margin-bottom: 16px;
 }
 
+/* ---------- The 6 questions (owner picks the most urgent one) ---------- */
+.questions-section { background: var(--warm-white); }
+.questions {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.questions li {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  border-left: 5px solid var(--orange);
+  box-shadow: 0 4px 18px rgba(16, 36, 61, 0.06);
+}
+.questions h3 { color: var(--dark-teal); margin-bottom: 6px; }
+.questions p { color: var(--navy); font-size: 1.05rem; }
+
 /* ---------- Offer ---------- */
 .offer-box {
   background: var(--white);
@@ -218,6 +236,8 @@ p + p { margin-top: 14px; }
 .offer-length { font-size: 1.2rem; font-weight: 700; color: var(--dark-teal); margin-bottom: 16px; }
 .checklist { list-style: none; margin-top: 24px; }
 .offer-link { display: inline-block; margin-top: 12px; }
+.roles-quote { margin-top: 36px; }
+.offer-close { font-weight: 700; color: var(--navy); margin: 8px 0 4px; }
 .checklist li { padding-left: 34px; position: relative; margin-bottom: 12px; }
 .checklist li::before {
   content: "✓";
@@ -359,12 +379,14 @@ p + p { margin-top: 14px; }
   .stat-label { font-size: 1rem; }
   .steps { grid-template-columns: 1fr 1fr; }
   .steps-3 { grid-template-columns: 1fr; }
+  .questions { grid-template-columns: 1fr 1fr; }
   .fit { grid-template-columns: 1fr; }
   .offer-box { padding: 32px 24px; }
 }
 
 @media (max-width: 520px) {
   .steps { grid-template-columns: 1fr; }
+  .questions { grid-template-columns: 1fr; }
   /* Small phones: quote and heading match in size, and the quote stays on one line */
   .card { padding: 28px 20px; }
   .card-quote, .card h3 { font-size: 1.1rem; }
