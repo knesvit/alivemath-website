@@ -60,6 +60,9 @@ p + p { margin-top: 14px; }
   margin-bottom: 12px;
 }
 
+/* Words in brand teal inside a headline */
+.teal-text { color: var(--teal); }
+
 .big-quote {
   font-size: 1.35rem;
   font-weight: 600;
