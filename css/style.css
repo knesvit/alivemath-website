@@ -327,6 +327,8 @@ p, li, summary { text-wrap: pretty; }
 .video-wrap { max-width: 900px; }
 .video-title { font-size: clamp(1.8rem, 4.5vw, 2.2rem); margin-bottom: 28px; }
 .orange-text { color: var(--orange); } /* brand orange words in the video title */
+.video-title { color: var(--teal); }          /* video title in brand teal */
+.video-page .eyebrow { color: var(--navy); }  /* small line above it in dark blue */
 /* Video title: 2 even lines on a computer (text-wrap: balance above) */
 .video-title { max-width: 760px; margin-left: auto; margin-right: auto; }
 .video-box { border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px rgba(16, 36, 61, 0.15); }
