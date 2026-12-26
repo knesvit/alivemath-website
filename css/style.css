@@ -480,3 +480,15 @@ p, li, summary { text-wrap: pretty; }
   .questions.questions-6 .q-text { padding-left: 14px; }
   .questions.questions-6 p { font-size: 1rem; }
 }
+
+/* ---------- The 3 programs (home page) ---------- */
+.programs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 32px 0 40px; }
+.program { text-align: center; }
+.program h3 { font-size: 1.5rem; color: #1A3E72; margin-bottom: 12px; white-space: nowrap; }
+.program img { width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto; }
+.program-pick { font-size: 1.2rem; color: #1A3E72; margin: 12px 0 4px; }
+.programs-get { max-width: 760px; margin: 0 auto; }
+@media (max-width: 760px) {
+  .programs { grid-template-columns: 1fr; gap: 40px; }
+  .program img { max-width: 280px; }
+}

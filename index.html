@@ -62,12 +62,30 @@
         "name": "Data Confidence",
         "url": "https://alivemath.io/data-decision.html",
         "serviceType": "Business numbers analysis",
-        "description": "A 3-month 1:1 program: the owner picks the most urgent questions (profit, time, marketing, sales, clients or supplies), sees where money and hours go and knows what to change first, with all numbers in one dashboard and their own mobile app. Can continue up to a year.",
+        "description": "A 3-month 1:1 program: the owner picks 1 or 2 of the 6 questions (profit, time, marketing, sales, clients or supplies), sees where money and hours go and knows what to change first, with all numbers in one dashboard and their own mobile app.",
         "provider": { "@id": "https://alivemath.io/#alivemath" },
         "audience": {
           "@type": "BusinessAudience",
           "name": "Owners of hands-on service businesses"
         }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://alivemath.io/#data-insight",
+        "name": "Data Insight",
+        "url": "https://alivemath.io/#offer",
+        "serviceType": "Business numbers analysis",
+        "description": "A 6-month 1:1 program covering half of the 6 questions: either supplies, profit and time, or marketing, sales and clients.",
+        "provider": { "@id": "https://alivemath.io/#alivemath" }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://alivemath.io/#data-mastery",
+        "name": "Data Mastery",
+        "url": "https://alivemath.io/#offer",
+        "serviceType": "Business numbers analysis",
+        "description": "A 1-year 1:1 program covering all 6 questions: profit, time, marketing, sales, clients and supplies.",
+        "provider": { "@id": "https://alivemath.io/#alivemath" }
       }
     ]
   }
@@ -198,14 +216,31 @@
       </div>
     </section>
 
-    <!-- ========== 6. THE OFFER ========== -->
-    <section class="section offer" id="offer">
-      <div class="container narrow">
-        <div class="offer-box">
-          <p class="eyebrow">The offer</p>
-          <h2>Data Confidence</h2>
-          <p class="offer-length">3 months, 1:1. Can continue up to a year.</p>
-          <p>You pick your most urgent questions. I read the numbers you already have, 1:1 with you, and show you where you can save money and time.</p>
+    <!-- ========== 6. THE 3 PROGRAMS (each one covers some of the 6 questions) ========== -->
+    <section class="section offer programs-section" id="offer">
+      <div class="container">
+        <h2>Pick your program</h2>
+        <p class="section-intro">Every owner has their own questions. Each one falls into these&nbsp;6.</p>
+        <div class="programs">
+          <div class="program">
+            <h3>Data Confidence</h3>
+            <img src="images/pie-data-confidence.svg" alt="Data Confidence, 3 months: you pick 1 or 2 of the 6 questions, for example Profit" width="580" height="610">
+            <p class="program-pick">Pick 1 or 2 questions</p>
+            <a href="data-decision.html" class="text-link">See how it works →</a>
+          </div>
+          <div class="program">
+            <h3>Data Insight</h3>
+            <img src="images/pie-data-insight.svg" alt="Data Insight, 6 months: one half of the questions, either Supplies, Profit and Time, or Marketing, Sales and Clients" width="580" height="610">
+            <p class="program-pick">3 questions</p>
+          </div>
+          <div class="program">
+            <h3>Data Mastery</h3>
+            <img src="images/pie-data-mastery.svg" alt="Data Mastery, 1 year: all 6 questions, Profit, Time, Marketing, Sales, Clients and Supplies" width="580" height="610">
+            <p class="program-pick">All 6 questions</p>
+          </div>
+        </div>
+        <div class="offer-box programs-get">
+          <p class="eyebrow">In every program</p>
           <ul class="checklist">
             <li>A weekly 1:1 call where I read your numbers with you</li>
             <li>All your numbers in one dashboard and your own mobile app</li>
@@ -213,7 +248,6 @@
             <li>Time saved on routine work we automate</li>
           </ul>
           <p class="offer-close">I do the math, you make the decision.</p>
-          <a href="data-decision.html" class="text-link offer-link">See how Data Confidence works →</a>
         </div>
       </div>
     </section>
