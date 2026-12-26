@@ -480,30 +480,3 @@ p, li, summary { text-wrap: pretty; }
   .questions.questions-6 .q-text { padding-left: 14px; }
   .questions.questions-6 p { font-size: 1rem; }
 }
-
-/* Numbers 1-6 in a big white circle over the top left corner of each question:
-   thin light teal ring, number in the same orange as "surprise" */
-.questions.questions-6 { counter-reset: q; }
-.questions.questions-6 li { position: relative; counter-increment: q; }
-.questions.questions-6 li::before {
-  content: counter(q);
-  position: absolute;
-  top: -8px;
-  left: -4px;
-  width: 48px;
-  height: 48px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  background: #FFFFFF;
-  border: 1.5px solid #A5D3CE;  /* thin light teal ring, same as the line between name and question */
-  color: #E07A10;
-  font-weight: 400;  /* numbers not bold */
-  font-size: 1.45rem;
-  line-height: 45px;
-  text-align: center;
-}
-.questions.questions-6 h3 { padding-top: 22px; }  /* name sits a little lower, under the number */
-@media (max-width: 520px) {
-  .questions.questions-6 li::before { top: -8px; left: -4px; width: 42px; height: 42px; line-height: 39px; font-size: 1.3rem; }
-  .questions.questions-6 h3 { padding-top: 20px; }
-}
