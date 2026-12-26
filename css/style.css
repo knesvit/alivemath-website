@@ -480,3 +480,25 @@ p, li, summary { text-wrap: pretty; }
   .questions.questions-6 .q-text { padding-left: 14px; }
   .questions.questions-6 p { font-size: 1rem; }
 }
+
+/* Numbers 1-6 in a small circle at the top left of each question */
+.questions.questions-6 { counter-reset: q; }
+.questions.questions-6 li { position: relative; counter-increment: q; }
+.questions.questions-6 li::before {
+  content: counter(q);
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0C7C8A;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 30px;
+  text-align: center;
+}
+@media (max-width: 520px) {
+  .questions.questions-6 li::before { top: -8px; left: -6px; width: 26px; height: 26px; line-height: 26px; font-size: 0.85rem; }
+}
