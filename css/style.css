@@ -409,3 +409,14 @@ p, li, summary { text-wrap: pretty; }
   .fit-box { padding-left: 14px; padding-right: 12px; }
   .fit-box li { padding-left: 24px; letter-spacing: -0.01em; }
 }
+
+/* Instagram icon in the footer, same color as the link, icon and handle on one line */
+.insta-link { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none; }
+.insta-handle { text-decoration: underline; }
+.insta-icon { flex-shrink: 0; }
+
+/* Text only Google and screen readers see */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
