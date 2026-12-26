@@ -328,11 +328,12 @@ p, li, summary { text-wrap: pretty; }
 .video-title { font-size: clamp(2rem, 6vw, 2.9rem); margin-bottom: 28px; } /* bigger title */
 .orange-text { color: #DD7A12; } /* a little darker orange for the words in the video title */
 .video-title { color: var(--teal); }          /* video title in brand teal */
-.video-page .eyebrow { color: var(--navy); text-transform: none; letter-spacing: normal; font-size: 1.15rem; font-weight: 600; } /* small line above it: dark blue, normal letters */
+.video-page .eyebrow { color: #1A3E72; text-transform: none; letter-spacing: normal; font-size: 1.15rem; font-weight: 600; } /* small line above it: dark blue, normal letters */
 /* Video title: 2 even lines on a computer (text-wrap: balance above) */
 .video-title { max-width: 900px; margin-left: auto; margin-right: auto; }
 .video-box { border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px rgba(16, 36, 61, 0.15); }
 .video-cta { margin-top: 44px; }
+.video-cta h2 { color: #1A3E72; } /* heading under the video in dark blue (same as the small line on top) */
 .video-cta p { color: var(--muted); font-size: 1.15rem; margin-bottom: 24px; }
 
 /* ---------- Footer ---------- */
