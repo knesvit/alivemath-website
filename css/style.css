@@ -214,6 +214,8 @@ p, li, summary { text-wrap: pretty; }
 
 /* ---------- The 6 questions (owner picks the most urgent one) ---------- */
 .questions-section { background: var(--warm-white); }
+.questions.questions-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } /* job profit page: 4 cards in one row */
+
 .questions {
   list-style: none;
   display: grid;
@@ -391,14 +393,14 @@ p, li, summary { text-wrap: pretty; }
   .stat-label { font-size: 1rem; }
   .steps { grid-template-columns: 1fr 1fr; }
   .steps-3 { grid-template-columns: 1fr; }
-  .questions { grid-template-columns: 1fr 1fr; }
+  .questions, .questions.questions-4 { grid-template-columns: 1fr 1fr; }
   .fit { grid-template-columns: 1fr; }
   .offer-box { padding: 32px 24px; }
 }
 
 @media (max-width: 520px) {
   .steps { grid-template-columns: 1fr; }
-  .questions { grid-template-columns: 1fr; }
+  .questions, .questions.questions-4 { grid-template-columns: 1fr; }
   /* Small phones: quote and heading match in size, and the quote stays on one line */
   .card { padding: 28px 20px; }
   .card-quote, .card h3 { font-size: 1.1rem; }
@@ -421,3 +423,4 @@ p, li, summary { text-wrap: pretty; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+.card-link { display: inline-block; margin-top: 10px; font-size: 0.95rem; }
