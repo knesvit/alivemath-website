@@ -23,6 +23,45 @@
 
   <link rel="stylesheet" href="css/style.css">
 
+  <!-- Information about the video for Google (it does not show on the page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoObject",
+        "@id": "https://alivemath.io/data-confidence#video",
+        "name": "Turn your business numbers into clear profitable decisions",
+        "description": "A short video from Kateryna Nesvit, PhD, for hands-on service business owners: how your own numbers show where your money and hours go, and what to change first.",
+        "thumbnailUrl": "https://fast.wistia.com/embed/medias/lxirmjp1dc/swatch",
+        "embedUrl": "https://fast.wistia.net/embed/iframe/lxirmjp1dc",
+        "inLanguage": "en",
+        "author": { "@id": "https://alivemath.io/#kateryna" },
+        "publisher": { "@id": "https://alivemath.io/#alivemath" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://alivemath.io/data-confidence",
+        "url": "https://alivemath.io/data-confidence",
+        "name": "Watch: Turn Your Business Numbers Into Clear Profitable Decisions | AliveMath",
+        "mainEntity": { "@id": "https://alivemath.io/data-confidence#video" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://alivemath.io/#kateryna",
+        "name": "Kateryna Nesvit",
+        "url": "https://alivemath.io/"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://alivemath.io/#alivemath",
+        "name": "AliveMath LLC",
+        "url": "https://alivemath.io/"
+      }
+    ]
+  }
+  </script>
+
   <!-- Wistia video player (code from Wistia: Share > Embed) -->
   <script src="https://fast.wistia.com/player.js" async></script>
   <script src="https://fast.wistia.com/embed/lxirmjp1dc.js" async type="module"></script>

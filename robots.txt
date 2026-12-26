@@ -1,0 +1,6 @@
+# Google and other search engines may read every page
+User-agent: *
+Allow: /
+
+# Where the list of pages is
+Sitemap: https://alivemath.io/sitemap.xml

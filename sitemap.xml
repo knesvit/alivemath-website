@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- List of pages for Google. Add one <url> block for each new page. -->
+<!-- Use the same address as the page's canonical link. Change lastmod to the date you change the page. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://alivemath.io/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://alivemath.io/about.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://alivemath.io/data-decision.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://alivemath.io/data-confidence</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+</urlset>
