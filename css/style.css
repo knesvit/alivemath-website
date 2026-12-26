@@ -497,7 +497,7 @@ p, li, summary { text-wrap: pretty; }
   background: #FFFFFF;
   border: 1.5px solid #A5D3CE;  /* thin light teal ring, same as the line between name and question */
   color: #E07A10;
-  font-weight: 700;
+  font-weight: 400;  /* numbers not bold */
   font-size: 1.45rem;
   line-height: 45px;
   text-align: center;
