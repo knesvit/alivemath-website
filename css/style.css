@@ -228,7 +228,7 @@ p, li, summary { text-wrap: pretty; }
   box-shadow: 0 4px 18px rgba(16, 36, 61, 0.06);
 }
 .questions h3 { color: var(--dark-teal); margin-bottom: 6px; }
-.questions p { color: var(--navy); font-size: 1.05rem; }
+.questions p { color: var(--navy); font-size: 1.05rem; text-wrap: balance; } /* even lines in the 6 cards */
 
 /* ---------- Offer ---------- */
 .offer-box {
