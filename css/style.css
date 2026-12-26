@@ -203,8 +203,8 @@ p, li, summary { text-wrap: pretty; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: var(--teal);
   color: var(--white);
@@ -482,7 +482,7 @@ p, li, summary { text-wrap: pretty; }
 }
 
 /* Numbers 1-6 in a big white circle over the top left corner of each question:
-   grey ring, number in the same orange as "surprise" */
+   thin teal ring, number in the same orange as "surprise" */
 .questions.questions-6 { counter-reset: q; }
 .questions.questions-6 li { position: relative; counter-increment: q; }
 .questions.questions-6 li::before {
@@ -490,20 +490,20 @@ p, li, summary { text-wrap: pretty; }
   position: absolute;
   top: -8px;
   left: -4px;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   box-sizing: border-box;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 2px solid #8C9299;
+  border: 1.5px solid #0C7C8A;  /* thin teal ring, same teal as "numbers" */
   color: #E07A10;
   font-weight: 700;
-  font-size: 1.3rem;
-  line-height: 40px;
+  font-size: 1.45rem;
+  line-height: 45px;
   text-align: center;
 }
 .questions.questions-6 h3 { padding-top: 22px; }  /* name sits a little lower, under the number */
 @media (max-width: 520px) {
-  .questions.questions-6 li::before { top: -8px; left: -4px; width: 38px; height: 38px; line-height: 34px; font-size: 1.15rem; }
+  .questions.questions-6 li::before { top: -8px; left: -4px; width: 42px; height: 42px; line-height: 39px; font-size: 1.3rem; }
   .questions.questions-6 h3 { padding-top: 20px; }
 }
