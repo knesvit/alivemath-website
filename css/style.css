@@ -427,3 +427,56 @@ p, li, summary { text-wrap: pretty; }
 /* "More owner questions" links at the bottom of the question pages */
 .more-questions { list-style: none; }
 .more-questions li { margin-bottom: 12px; font-size: 1.1rem; }
+
+/* ---------- The 6 questions, same look as the "Know your numbers" picture ----------
+   One question per row: name on the left, thin teal line, question on the right.
+   Teal words = what is good for the owner. Dark orange words = what they lose. */
+.questions-section:has(.questions-6) h2,
+.questions-section:has(.questions-6) .section-intro { text-align: center; margin-left: auto; margin-right: auto; }
+.questions-section:has(.questions-6) h2 { color: #1A3E72; }
+.title-teal { color: #0C7C8A; }
+.title-orange { color: #E07A10; }
+
+.questions.questions-6 {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.questions.questions-6 li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  border: 2px solid #EBD9C3;   /* light coffee border */
+  border-radius: 26px;
+  padding: 18px 24px 18px 0;
+  box-shadow: none;
+}
+.questions.questions-6 h3 {
+  color: #1A3E72;
+  text-align: center;
+  margin: 0;
+  font-size: 1.3rem;
+}
+.questions.questions-6 .q-text {
+  border-left: 2px solid #A5D3CE;  /* thin light teal line */
+  padding-left: 22px;
+}
+.questions.questions-6 p { color: var(--navy); font-size: 1.15rem; line-height: 1.5; text-wrap: auto; }
+.hl-good, .hl-lose { font-weight: 700; }
+.hl-good { color: #0C7C8A; }
+.hl-lose { color: #C4620A; }
+
+@media (max-width: 900px) {
+  .questions.questions-6 { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .q-br { display: none; }
+  .questions.questions-6 p { text-wrap: pretty; }
+}
+@media (max-width: 520px) {
+  .questions.questions-6 li { grid-template-columns: 96px 1fr; padding: 14px 14px 14px 0; border-radius: 20px; }
+  .questions.questions-6 h3 { font-size: 1rem; }
+  .questions.questions-6 .q-text { padding-left: 14px; }
+  .questions.questions-6 p { font-size: 1rem; }
+}
