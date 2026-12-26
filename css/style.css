@@ -482,7 +482,7 @@ p, li, summary { text-wrap: pretty; }
 }
 
 /* Numbers 1-6 in a big white circle over the top left corner of each question:
-   thin teal ring, number in the same orange as "surprise" */
+   thin light teal ring, number in the same orange as "surprise" */
 .questions.questions-6 { counter-reset: q; }
 .questions.questions-6 li { position: relative; counter-increment: q; }
 .questions.questions-6 li::before {
@@ -495,7 +495,7 @@ p, li, summary { text-wrap: pretty; }
   box-sizing: border-box;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 1.5px solid #0C7C8A;  /* thin teal ring, same teal as "numbers" */
+  border: 1.5px solid #A5D3CE;  /* thin light teal ring, same as the line between name and question */
   color: #E07A10;
   font-weight: 700;
   font-size: 1.45rem;
