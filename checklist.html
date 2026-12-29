@@ -35,11 +35,10 @@
     .answers-note{margin:1.1rem 0 0;text-align:center}
     .checklist-area{padding:1.4rem 0 .6rem}
     .checklist-area h2{margin:0 0 .4rem}
-    .check-row{display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid #e5ddd2}
+    .check-row{display:grid;grid-template-columns:2rem minmax(0,1fr) auto auto;gap:.45rem .8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid #e5ddd2}
     .check-num{color:#F58A1F;font-weight:800;font-size:1.05rem;min-width:1.7rem}
-    .check-text{flex:1 1 14rem;font-size:1.05rem}
-    .check-text>.word:first-child{text-transform:capitalize}
-    .check-row label{display:flex;gap:.45rem;align-items:center;padding:.5rem .8rem;border-radius:2rem;cursor:pointer;font-weight:600}
+    .check-text{font-size:1.05rem;text-align:left;min-width:0}
+    .check-row label{display:flex;gap:.45rem;align-items:center;padding:.5rem .8rem;border-radius:2rem;cursor:pointer;font-weight:600;white-space:nowrap}
     .check-row .have{background:#e6f4f6;color:#006D7A}
     .check-row .dont{background:#fdf0e2;color:#C65D00}
     .check-row input{width:1.3rem;height:1.3rem;accent-color:#0C98A8}
@@ -52,7 +51,7 @@
     .bar-labels .know{color:#006D7A}
     .bar-labels .dont{color:#C65D00}
     .area-result{display:flex;justify-content:space-between;max-width:28rem;margin:.35rem auto}
-    @media(max-width:700px){.hero h1{white-space:normal}.pick-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){.hero h1{white-space:normal}.pick-grid{grid-template-columns:1fr}.check-row{grid-template-columns:2rem minmax(0,1fr)}.check-row label{grid-column:2;justify-self:start}}
   </style>
 </head>
 <body>
@@ -100,17 +99,17 @@
       <div class="container narrow">
         <h2>Do you know your profit?</h2>
           <div class="check-row"><span class="check-num">1)</span><span class="check-text">My profit last month</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="0"> I don't know</label></div>
-          <div class="check-row"><span class="check-num">2)</span><span class="check-text">Profit for each <span class="word">job</span></span> type</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="1"> I don't know</label></div>
-          <div class="check-row"><span class="check-num">3)</span><span class="check-text"><span class="word">job</span>s that lose money</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="2"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">2)</span><span class="check-text">Profit for each job</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="1"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">3)</span><span class="check-text">Jobs that lose money</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="2"> I don't know</label></div>
           <div class="check-row"><span class="check-num">4)</span><span class="check-text">The right price for my work</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="3"> I don't know</label></div>
-          <div class="check-row"><span class="check-num">5)</span><span class="check-text">My monthly P&amp;L</span>s lose money</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="4"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">5)</span><span class="check-text">My monthly P&amp;L</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="4"> I don't know</label></div>
       </div>
     </section>
     <section class="section checklist-area" hidden data-area-name="Time">
       <div class="container narrow">
         <h2>Do you know where your time goes?</h2>
-          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Hours for each <span class="word">job</span></span>, not only the quoted price</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="0"> I don't know</label></div>
-          <div class="check-row"><span class="check-num">2)</span><span class="check-text"><span class="word">job</span>s that take too long</span>s run over time</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="1"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Hours for each job</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="0"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">2)</span><span class="check-text">Jobs that take too long</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="1"> I don't know</label></div>
           <div class="check-row"><span class="check-num">3)</span><span class="check-text">My work hours each week</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="2"> I don't know</label></div>
           <div class="check-row"><span class="check-num">4)</span><span class="check-text">Time I spend on quotes</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="3"> I don't know</label></div>
           <div class="check-row"><span class="check-num">5)</span><span class="check-text">My schedule in one place</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="4"> I don't know</label></div>
@@ -121,7 +120,7 @@
         <h2>Do you know what brings you customers?</h2>
           <div class="check-row"><span class="check-num">1)</span><span class="check-text">Marketing that brings customers</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="0"> I don't know</label></div>
           <div class="check-row"><span class="check-num">2)</span><span class="check-text">Cost for one customer</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="1"> I don't know</label></div>
-          <div class="check-row"><span class="check-num">3)</span><span class="check-text">Leads that become customers</span>s</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="2"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">3)</span><span class="check-text">Leads that become customers</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="2"> I don't know</label></div>
           <div class="check-row"><span class="check-num">4)</span><span class="check-text">Marketing money last month</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="3"> I don't know</label></div>
           <div class="check-row"><span class="check-num">5)</span><span class="check-text">Referrals that become customers</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="4"> I don't know</label></div>
       </div>
@@ -129,11 +128,11 @@
     <section class="section checklist-area" hidden data-area-name="Sales">
       <div class="container narrow">
         <h2>Do you know why you win or lose a quote?</h2>
-          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Quotes that become <span class="word">job</span>s</span>s</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="0"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Quotes that become jobs</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="0"> I don't know</label></div>
           <div class="check-row"><span class="check-num">2)</span><span class="check-text">True cost for each quote</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="1"> I don't know</label></div>
           <div class="check-row"><span class="check-num">3)</span><span class="check-text">Open quotes to follow up</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="2"> I don't know</label></div>
-          <div class="check-row"><span class="check-num">4)</span><span class="check-text">Average <span class="word">job</span> price</span> value</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="3"> I don't know</label></div>
-          <div class="check-row"><span class="check-num">5)</span><span class="check-text"><span class="word">job</span> sizes worth my time</span> sizes are worth chasing</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="4"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">4)</span><span class="check-text">Average job price</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="3"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">5)</span><span class="check-text">Job sizes worth my time</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="4"> I don't know</label></div>
       </div>
     </section>
     <section class="section checklist-area" hidden data-area-name="Clients">
@@ -149,7 +148,7 @@
     <section class="section checklist-area" hidden data-area-name="Supplies">
       <div class="container narrow">
         <h2>Do you know what supplies cost you?</h2>
-          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Supply cost for each <span class="word">job</span></span></span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="0"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Supply cost for each job</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="0"> I don't know</label></div>
           <div class="check-row"><span class="check-num">2)</span><span class="check-text">Supply money last month</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="1"> I don't know</label></div>
           <div class="check-row"><span class="check-num">3)</span><span class="check-text">Supplies bought by the case</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="2"> I don't know</label></div>
           <div class="check-row"><span class="check-num">4)</span><span class="check-text">My receipts in one place</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="3"> I don't know</label></div>
