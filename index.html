@@ -98,7 +98,7 @@
     #business-numbers-checklist .check-hero h1 .teal{color:#0C98A8}
     #business-numbers-checklist .check-hero h1 .orange{color:#F58A1F}
     #business-numbers-checklist .check-hero .lead{margin:0 0 2.6rem;line-height:1.65}
-    #business-numbers-checklist .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem;max-width:62rem;margin:0 auto;text-align:left}
+    #business-numbers-checklist .pick-grid{display:grid;grid-template-columns:1fr;gap:1.7rem;max-width:34rem;margin:0 auto;text-align:left}
     #business-numbers-checklist .pick-card{background:#fff;border:1px solid #e8e0d4;border-radius:1.1rem;padding:1rem 1.1rem 1.15rem;box-shadow:0 10px 28px rgba(16,36,61,.08)}
     #business-numbers-checklist .pick-card label{display:block;font-weight:600;color:#1E4A7A;margin-bottom:.55rem}
     #business-numbers-checklist .pick-card label .step{color:#F58A1F}
@@ -187,25 +187,9 @@
     <div id="business-numbers-checklist">
 <section class="check-hero"><div class="container narrow">
       <h2>How well do <span class="orange">you know</span> your <span class="teal">Business Numbers</span>?</h2>
-      <p class="lead">Pick your industry. Pick your question. Check what you have. See your number.</p>
+      <p class="lead">Pick your question. Check what you know. See your number.</p>
       <div class="pick-grid">
-        <div class="pick-card"><label for="industry"><span class="step">1)</span> Your industry</label>
-        <select id="industry" class="industry-select">
-          <option value="">Choose your industry</option>
-          <option value="job">Plumbing</option>
-          <option value="job">HVAC</option>
-          <option value="job">Heating</option>
-          <option value="job">Drain &amp; sewer</option>
-          <option value="route">Septic services</option>
-          <option value="job">Roofing</option>
-          <option value="job">Electrical</option>
-          <option value="home">Residential cleaning</option>
-          <option value="contract">Commercial cleaning</option>
-          <option value="contract">Janitorial services</option>
-          <option value="job">Restoration services</option>
-          <option value="route">Snow removal</option>
-        </select></div>
-        <div class="pick-card"><label for="direction"><span class="step">2)</span> Your question</label>
+        <div class="pick-card"><label for="direction">Your question</label>
         <select id="direction" class="industry-select">
           <option value="">Choose your question</option>
           <option value="Profit">Profit: Do you know your profit?</option>
@@ -485,17 +469,12 @@
   <script>
     const areas=["Profit","Time","Marketing","Sales","Clients","Supplies"];
     function showBlock(){
-      const industry=document.getElementById('industry').value;
       const direction=document.getElementById('direction').value;
       document.querySelectorAll('.checklist-area').forEach(sec=>{
-        sec.hidden=!((direction==='Complete')||(industry&&direction&&sec.dataset.areaName===direction));
+        sec.hidden=!((direction==='Complete')||(direction&&sec.dataset.areaName===direction));
       });
-      document.getElementById('result-section').hidden=!((direction==='Complete')||(industry&&direction));
+      document.getElementById('result-section').hidden=!direction;
     }
-    document.getElementById('industry').addEventListener('change',e=>{
-      if(e.target.value)document.querySelectorAll('.word').forEach(s=>s.textContent=e.target.value);
-      showBlock();
-    });
     document.getElementById('direction').addEventListener('change',()=>{showBlock();update();});
     document.querySelectorAll('.complete-test-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const d=document.getElementById('direction');d.value='Complete';showBlock();update();const first=document.querySelector('.checklist-area:not([hidden])');if(first)first.scrollIntoView({behavior:'smooth',block:'start'});}));
     showBlock();

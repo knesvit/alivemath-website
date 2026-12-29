@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alivemath.io/business-numbers-confidence.html">
   <meta property="og:title" content="How well do you know your business numbers?">
-  <meta property="og:description" content="Pick your industry. Check what you have. See your number.">
+  <meta property="og:description" content="Pick your question. Check what you know. See your number.">
   <meta property="og:image" content="https://alivemath.io/images/kn_writing.jpeg">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="images/favicon.png">
@@ -24,7 +24,7 @@
     .hero h1 .teal{color:#0C98A8}
     .hero h1 .orange{color:#F58A1F}
     .hero .lead{margin:0 0 2.6rem;line-height:1.65}
-    .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem;max-width:62rem;margin:0 auto;text-align:left}
+    .pick-grid{display:grid;grid-template-columns:1fr;gap:1.7rem;max-width:34rem;margin:0 auto;text-align:left}
     .pick-card{background:#fff;border:1px solid #e8e0d4;border-radius:1.1rem;padding:1rem 1.1rem 1.15rem;box-shadow:0 10px 28px rgba(16,36,61,.08)}
     .pick-card label{display:block;font-weight:600;color:#1E4A7A;margin-bottom:.55rem}
     .pick-card label .step{color:#F58A1F}
@@ -78,30 +78,14 @@
   <header class="site-header"><div class="container header-inner">
     <a href="index.html" class="logo" aria-label="AliveMath home"><img src="images/AliveMath_logo_half_circle_header.jpeg" alt="AliveMath logo"></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="site-nav"><a href="index.html">Home</a><a href="index.html#how">How it works</a><a href="data-decision.html">Data Confidence</a><a href="about.html">My story</a><a href="https://calendly.com/alivemath/strategy-call" class="btn btn-small" target="_blank" rel="noopener">Book a call</a></nav>
+    <nav class="site-nav"><a href="index.html">Home</a><a href="index.html#how">How it works</a><a href="data-decision.html">Data Confidence</a><a href="about.html">My story</a><a href="business-numbers-confidence.html">Business Numbers Confidence</a><a href="https://calendly.com/alivemath/strategy-call" class="btn btn-small" target="_blank" rel="noopener">Book a call</a></nav>
   </div></header>
   <main>
     <section class="hero"><div class="container narrow">
       <h1>How well do <span class="orange">you know</span> your <span class="teal">Business Numbers</span>?</h1>
-      <p class="lead">Pick your industry. Pick your question. Check what you have. See your number.</p>
+      <p class="lead">Pick your question. Check what you know. See your number.</p>
       <div class="pick-grid">
-        <div class="pick-card"><label for="industry"><span class="step">1)</span> Your industry</label>
-        <select id="industry" class="industry-select">
-          <option value="">Choose your industry</option>
-          <option value="job">Plumbing</option>
-          <option value="job">HVAC</option>
-          <option value="job">Heating</option>
-          <option value="job">Drain &amp; sewer</option>
-          <option value="route">Septic services</option>
-          <option value="job">Roofing</option>
-          <option value="job">Electrical</option>
-          <option value="home">Residential cleaning</option>
-          <option value="contract">Commercial cleaning</option>
-          <option value="contract">Janitorial services</option>
-          <option value="job">Restoration services</option>
-          <option value="route">Snow removal</option>
-        </select></div>
-        <div class="pick-card"><label for="direction"><span class="step">2)</span> Your question</label>
+        <div class="pick-card"><label for="direction">Your question</label>
         <select id="direction" class="industry-select">
           <option value="">Choose your question</option>
           <option value="Profit">Profit: Do you know your profit?</option>
@@ -211,17 +195,12 @@
   <script>
     const areas=["Profit","Time","Marketing","Sales","Clients","Supplies"];
     function showBlock(){
-      const industry=document.getElementById('industry').value;
       const direction=document.getElementById('direction').value;
       document.querySelectorAll('.checklist-area').forEach(sec=>{
-        sec.hidden=!((direction==='Complete')||(industry&&direction&&sec.dataset.areaName===direction));
+        sec.hidden=!((direction==='Complete')||(direction&&sec.dataset.areaName===direction));
       });
-      document.getElementById('result-section').hidden=!((direction==='Complete')||(industry&&direction));
+      document.getElementById('result-section').hidden=!direction;
     }
-    document.getElementById('industry').addEventListener('change',e=>{
-      if(e.target.value)document.querySelectorAll('.word').forEach(s=>s.textContent=e.target.value);
-      showBlock();
-    });
     document.getElementById('direction').addEventListener('change',()=>{showBlock();update();});
     document.querySelectorAll('.complete-test-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const d=document.getElementById('direction');d.value='Complete';showBlock();update();const first=document.querySelector('.checklist-area:not([hidden])');if(first)first.scrollIntoView({behavior:'smooth',block:'start'});}));
     showBlock();
