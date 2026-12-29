@@ -18,6 +18,8 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does my % mean?", "acceptedAnswer": {"@type": "Answer", "text": "It shows how much of your business you can see in numbers today. A low % is normal for busy owners. It shows where to start."}}, {"@type": "Question", "name": "Do you see my answers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your answers stay on this page. Nothing is sent or saved."}}, {"@type": "Question", "name": "What do I do with my result?", "acceptedAnswer": {"@type": "Answer", "text": "Book a call. We look at your weakest area first, profit first, and make a strategy to fix it."}}]}</script>
   <style>
     .checklist-area h2{text-wrap:balance}
+    [hidden]{display:none!important}
+    .pick-grid{display:grid;gap:1rem;max-width:28rem;margin:0 auto;text-align:left}
     .industry-select{font-size:1.1rem;padding:.8rem;width:100%;max-width:28rem;border:2px solid #0C98A8;border-radius:.6rem;background:#fff}
     .check-row{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;padding:.9rem 0;border-bottom:1px solid #e5ddd2}
     .check-text{flex:1 1 100%;font-size:1.05rem}
@@ -39,13 +41,15 @@
     <section class="hero"><div class="container narrow">
       <p class="eyebrow">Business numbers checklist</p>
       <h1>How well do you know your business numbers?</h1>
-      <p class="lead">Pick your industry. Check what you have. See your number.</p>
-      <p><label for="industry"><strong>Your industry</strong></label><br>
-      <select id="industry" class="industry-select">
+      <p class="lead">Pick your industry. Pick your question. Check what you have. See your number.</p>
+      <div class="pick-grid">
+        <p><label for="industry"><strong>1) Your industry</strong></label><br>
+        <select id="industry" class="industry-select">
+          <option value="">Choose your industry</option>
           <option value="job">Plumbing</option>
           <option value="job">HVAC</option>
           <option value="job">Heating</option>
-          <option value="job">Drain & sewer</option>
+          <option value="job">Drain &amp; sewer</option>
           <option value="route">Septic services</option>
           <option value="job">Roofing</option>
           <option value="job">Electrical</option>
@@ -54,10 +58,21 @@
           <option value="contract">Janitorial services</option>
           <option value="job">Restoration services</option>
           <option value="route">Snow removal</option>
-      </select></p>
+        </select></p>
+        <p><label for="direction"><strong>2) Your question</strong></label><br>
+        <select id="direction" class="industry-select">
+          <option value="">Choose your question</option>
+          <option value="Profit">Profit: Do you know your profit?</option>
+          <option value="Marketing">Marketing: Do you know what brings you customers?</option>
+          <option value="Time">Time: Do you know where your time goes?</option>
+          <option value="Sales">Sales: Do you know why you win or lose a quote?</option>
+          <option value="Clients">Clients: Do you know your best clients?</option>
+          <option value="Supplies">Supplies: Do you know what supplies cost you?</option>
+        </select></p>
+      </div>
       <p class="muted">Your answers stay on this page.</p>
     </div></section>
-    <section class="section checklist-area" data-area-name="Profit">
+    <section class="section checklist-area" hidden data-area-name="Profit">
       <div class="container narrow">
         <h2>Do you know your profit?</h2>
           <div class="check-row"><span class="check-text">I know my revenue last month</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="0"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="0"> I don't have this yet</label></div>
@@ -67,7 +82,7 @@
           <div class="check-row"><span class="check-text">I know which <span class="word">job</span>s lose money</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="4"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="4"> I don't have this yet</label></div>
       </div>
     </section>
-    <section class="section checklist-area" data-area-name="Time">
+    <section class="section checklist-area" hidden data-area-name="Time">
       <div class="container narrow">
         <h2>Do you know where your time goes?</h2>
           <div class="check-row"><span class="check-text">I know hours per <span class="word">job</span>, not only the quoted price</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="0"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="0"> I don't have this yet</label></div>
@@ -77,7 +92,7 @@
           <div class="check-row"><span class="check-text">My schedule and my numbers are in one place</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="4"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="4"> I don't have this yet</label></div>
       </div>
     </section>
-    <section class="section checklist-area" data-area-name="Marketing">
+    <section class="section checklist-area" hidden data-area-name="Marketing">
       <div class="container narrow">
         <h2>Do you know what brings you customers?</h2>
           <div class="check-row"><span class="check-text">I know which channel brings me customers</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="0"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="0"> I don't have this yet</label></div>
@@ -87,7 +102,7 @@
           <div class="check-row"><span class="check-text">I can compare referrals with paid marketing</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="4"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="4"> I don't have this yet</label></div>
       </div>
     </section>
-    <section class="section checklist-area" data-area-name="Sales">
+    <section class="section checklist-area" hidden data-area-name="Sales">
       <div class="container narrow">
         <h2>Do you know why you win or lose a quote?</h2>
           <div class="check-row"><span class="check-text">I know how many quotes become <span class="word">job</span>s</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="0"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="0"> I don't have this yet</label></div>
@@ -97,7 +112,7 @@
           <div class="check-row"><span class="check-text">I know which <span class="word">job</span> sizes are worth chasing</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="4"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="4"> I don't have this yet</label></div>
       </div>
     </section>
-    <section class="section checklist-area" data-area-name="Clients">
+    <section class="section checklist-area" hidden data-area-name="Clients">
       <div class="container narrow">
         <h2>Do you know your best clients?</h2>
           <div class="check-row"><span class="check-text">I know which clients come back</span><label class="have"><input type="checkbox" class="have-box" data-area="4" data-item="0"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="4" data-item="0"> I don't have this yet</label></div>
@@ -107,7 +122,7 @@
           <div class="check-row"><span class="check-text">I know revenue per client or contract</span><label class="have"><input type="checkbox" class="have-box" data-area="4" data-item="4"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="4" data-item="4"> I don't have this yet</label></div>
       </div>
     </section>
-    <section class="section checklist-area" data-area-name="Supplies">
+    <section class="section checklist-area" hidden data-area-name="Supplies">
       <div class="container narrow">
         <h2>Do you know what supplies cost you?</h2>
           <div class="check-row"><span class="check-text">I know supply cost per <span class="word">job</span></span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="0"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="0"> I don't have this yet</label></div>
@@ -117,7 +132,7 @@
           <div class="check-row"><span class="check-text">I know what I buy twice or waste</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="4"> I have this</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="4"> I don't have this yet</label></div>
       </div>
     </section>
-    <section class="section cta"><div class="container narrow center">
+    <section class="section cta" id="result-section" hidden><div class="container narrow center">
       <h2>Your number</h2>
       <p id="result" class="result-num">Check what you have. Your number will show here.</p>
       <div id="area-results"></div>
@@ -141,9 +156,20 @@
   <script src="js/main.js"></script>
   <script>
     const areas=["Profit","Time","Marketing","Sales","Clients","Supplies"];
+    function showBlock(){
+      const industry=document.getElementById('industry').value;
+      const direction=document.getElementById('direction').value;
+      document.querySelectorAll('.checklist-area').forEach(sec=>{
+        sec.hidden=!(industry&&direction&&sec.dataset.areaName===direction);
+      });
+      document.getElementById('result-section').hidden=!(industry&&direction);
+    }
     document.getElementById('industry').addEventListener('change',e=>{
-      document.querySelectorAll('.word').forEach(s=>s.textContent=e.target.value);
+      if(e.target.value)document.querySelectorAll('.word').forEach(s=>s.textContent=e.target.value);
+      showBlock();
     });
+    document.getElementById('direction').addEventListener('change',showBlock);
+    showBlock();
     function update(changed){
       if(changed&&changed.checked){
         const other=changed.classList.contains('have-box')?'.dont-box':'.have-box';
