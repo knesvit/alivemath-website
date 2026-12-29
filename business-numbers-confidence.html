@@ -52,7 +52,14 @@
     .bar-labels .dont{color:#C65D00}
     .area-result{display:flex;justify-content:space-between;max-width:28rem;margin:.35rem auto}
     @media(max-width:700px){.hero h1{white-space:normal;color:#1E4A7A;font-weight:650}.pick-grid{grid-template-columns:1fr}.check-row{grid-template-columns:2rem minmax(0,1fr);margin-left:0}.check-row label{grid-column:2;justify-self:start}}
-  </style>
+  
+    #result-section{background:#f8f7f4;padding:2.2rem 0}
+    #result-section h2{color:#1E4A7A;font-weight:650;font-size:1.9rem;margin:0 0 1.2rem}
+    .bar{display:flex;height:3rem;border-radius:2rem;overflow:hidden;background:#eee5d8}
+    .bar-know{background:#0C98A8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;white-space:nowrap;overflow:hidden;transition:width .35s ease}
+    .bar-dont{background:#F58A1F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;white-space:nowrap;overflow:hidden;transition:width .35s ease}
+    .result-sentence{color:#1E4A7A;font-size:1.15rem;line-height:1.15;margin:1.1rem auto 1.3rem;max-width:38rem}
+    </style>
 </head>
 <body>
   <header class="site-header"><div class="container header-inner">
@@ -155,22 +162,12 @@
           <div class="check-row"><span class="check-num">5)</span><span class="check-text">Do I know which supplies I waste?</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="4"> I don't know</label></div>
       </div>
     </section>
-    <section class="section cta" id="result-section" hidden><div class="container narrow center">
-      <h2>Your number</h2>
-      <p id="result" class="result-num">Check what you have. Your number will show here.</p>
-      <div class="bar-wrap" aria-label="Your result bar">
-        <div class="bar"><div class="bar-know" id="bar-know"></div><div class="bar-dont" id="bar-dont"></div></div>
-        <div class="bar-labels"><span class="know" id="bar-know-label">You know: 0%</span><span class="dont" id="bar-dont-label">You do not know yet: 0%</span></div>
+    <section class="section" id="result-section" hidden><div class="container narrow center">
+      <h2>Busy, and still guessing? This is normal.</h2>
+      <div class="bar-wrap" aria-label="How well you know your business numbers">
+        <div class="bar"><div class="bar-know" id="bar-know">You know 0%</div><div class="bar-dont" id="bar-dont">You don't know 0%</div></div>
       </div>
-      <div id="area-results"></div>
-      <p id="weakest"></p>
-      <p id="program"></p>
-      <p>This is normal. Owners say it in their own words: "I'm realizing I don't know my numbers well enough."</p>
-      <p>Busy, fully booked, and still stressed about money. "But every month I was stressed about money and I couldn't figure out why."</p>
-      <p>Long hours, missing family time, and guessing whether you made money. That is why you overwork and stay stressed.</p>
-      <p>You do not need more hours. You need to know where you're at, with your numbers in one clear place.</p>
-      <p>Want to fix this? Apply here. For now, book a call and we look at your number together, step by step.</p>
-      <p>Data Confidence: I do the work with you, your business numbers in one dashboard and app.</p>
+      <p id="result" class="result-sentence">Answer the questions and your result will show here.</p>
       <!-- Apply button: for now it goes to Calendly. Replace this one link with the Typeform apply link later. -->
       <a id="apply-button" href="https://calendly.com/alivemath/strategy-call" class="btn" target="_blank" rel="noopener">Book a call</a>
     </div></section>
@@ -215,23 +212,22 @@
       document.querySelectorAll('.have-box:checked').forEach(b=>{if(selected.includes(+b.dataset.area)){have++;answered++;per[b.dataset.area].have++;per[b.dataset.area].answered++;}});
       document.querySelectorAll('.dont-box:checked').forEach(b=>{if(selected.includes(+b.dataset.area)){answered++;per[b.dataset.area].answered++;}});
       const result=document.getElementById('result');
-      if(!answered){document.getElementById('bar-know').style.width='0';document.getElementById('bar-dont').style.width='0';document.getElementById('bar-know-label').textContent='You know: 0%';document.getElementById('bar-dont-label').textContent='You do not know yet: 0%';result.textContent='Check what you have. Your number will show here.';document.getElementById('area-results').innerHTML='';document.getElementById('weakest').textContent='';document.getElementById('program').textContent='';return;}
+      if(!answered){document.getElementById('bar-know').style.width='0';document.getElementById('bar-dont').style.width='0';document.getElementById('bar-know').textContent='';document.getElementById('bar-dont').textContent='';result.textContent='Answer the questions and your result will show here.';return;}
       const pct=Math.round(have/answered*100);
-      result.textContent='You are '+pct+'% confident in your business numbers.';document.getElementById('bar-know').style.width=pct+'%';document.getElementById('bar-dont').style.width=(100-pct)+'%';document.getElementById('bar-know-label').textContent='You know: '+pct+'%';document.getElementById('bar-dont-label').textContent='You do not know yet: '+(100-pct)+'%';
-      document.getElementById('area-results').innerHTML=areas.map((a,i)=>selected.includes(i)&&per[i].answered?'<div class="area-result"><span>'+a+'</span><strong>'+Math.round(per[i].have/per[i].answered*100)+'%</strong></div>':'').join('');
+      document.getElementById('bar-know').style.width=pct+'%';document.getElementById('bar-dont').style.width=(100-pct)+'%';document.getElementById('bar-know').textContent=pct?'You know '+pct+'%':'';document.getElementById('bar-dont').textContent=(100-pct)?"You don't know "+(100-pct)+'%':'';
       let weakest=-1,low=101;
       per.forEach((p,i)=>{if(p.answered){const v=p.have/p.answered*100;if(v<low){low=v;weakest=i;}}});
-      document.getElementById('weakest').textContent=weakest>=0?'Start with '+areas[weakest].toLowerCase()+'. That is where owners save money first.':'';
+      
       const total=selected.length*5;
       const weak=selected.filter(i=>per[i].answered===5&&per[i].have/per[i].answered<0.8).length;
       let program='';
-      if(answered<total){program='Finish all '+total+' questions to see which program fits you. You answered '+answered+' of '+total+'.';}
-      else if(direction!=='Complete'){program=weak?'Your result fits Data Confidence: 1 or 2 questions, 3 months. We start with '+areas[weakest].toLowerCase()+', profit first.':'Your numbers are clear in this part. Data Confidence can keep them in one place: 1 or 2 questions, 3 months.';}
-      else if(weak===0){program='Your numbers are clear in all 6 parts. Data Confidence can keep them in one place: 1 or 2 questions, 3 months.';}
-      else if(weak<=2){program=weak+' of 6 parts need work first. Your result fits Data Confidence: 1 or 2 questions, 3 months.';}
-      else if(weak===3){program='3 of 6 parts need work first. Your result fits Data Insight: 3 questions, 6 months.';}
-      else{program=weak+' of 6 parts need work first. Your result fits Data Mastery: all 6 questions, 12 months.';}
-      document.getElementById('program').textContent=program;
+      if(answered<total){program='You answered '+answered+' of '+total+': finish to see which program fits you.';}
+      else if(direction!=='Complete'){program=weak?'Start with '+areas[weakest].toLowerCase()+' in Data Confidence: 1 or 2 questions, 3 months.':'This part is clear: Data Confidence keeps it in one place.';}
+      else if(weak===0){program='All 6 parts are clear: Data Confidence keeps them in one place.';}
+      else if(weak<=2){program=weak+' of 6 parts need work: Data Confidence fits you, 3 months.';}
+      else if(weak===3){program='3 of 6 parts need work: Data Insight fits you, 6 months.';}
+      else{program=weak+' of 6 parts need work: Data Mastery fits you, 12 months.';}
+      result.textContent=program;
     }
     document.querySelectorAll('.have-box,.dont-box').forEach(b=>b.addEventListener('change',()=>update(b)));
   </script>
