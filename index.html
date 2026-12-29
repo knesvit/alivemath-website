@@ -90,6 +90,49 @@
     ]
   }
   </script>
+  <style>
+    [hidden]{display:none!important}
+    #business-numbers-checklist .check-hero{padding:2.2rem 0 1.4rem}
+    #business-numbers-checklist .check-hero .eyebrow{margin-bottom:.4rem}
+    #business-numbers-checklist .check-hero h1{white-space:nowrap;font-size:clamp(1.35rem,3.1vw,2.55rem);line-height:1.08;margin:.2rem 0 .7rem;text-align:left}
+    #business-numbers-checklist .check-hero h1 .teal{color:#0C98A8}
+    #business-numbers-checklist .check-hero h1 .orange{color:#F58A1F}
+    #business-numbers-checklist .check-hero .lead{margin:0 0 1.6rem}
+    #business-numbers-checklist .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:62rem;margin:0 auto;text-align:left}
+    #business-numbers-checklist .pick-card{background:#fff;border:1px solid #e8e0d4;border-radius:1.1rem;padding:1rem 1.1rem 1.15rem;box-shadow:0 10px 28px rgba(16,36,61,.08)}
+    #business-numbers-checklist .pick-card label{display:block;font-weight:800;color:#10243D;margin-bottom:.55rem}
+    #business-numbers-checklist .pick-card label .step{color:#F58A1F}
+    #business-numbers-checklist .industry-select{appearance:none;-webkit-appearance:none;font-size:1.05rem;font-weight:400;color:#10243D;padding:1rem 3.1rem 1rem 1.25rem;width:100%;border:2px solid #cfe3e6;border-bottom:4px solid #b9d6da;border-radius:999px;background:linear-gradient(180deg,#ffffff 0%,#f2f9fa 55%,#e6f2f4 100%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%230C98A8' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1.2rem center;box-shadow:0 8px 18px rgba(16,36,61,.14),0 3px 0 rgba(12,152,168,.22),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -8px 14px rgba(12,152,168,.08);cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+    #business-numbers-checklist .industry-select:hover{border-color:#0C98A8;border-bottom-color:#0C98A8;transform:translateY(-1px);box-shadow:0 12px 24px rgba(16,36,61,.17),0 4px 0 rgba(12,152,168,.28),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -8px 14px rgba(12,152,168,.1)}
+    #business-numbers-checklist .industry-select:active{transform:translateY(2px);box-shadow:0 4px 10px rgba(16,36,61,.14),0 1px 0 rgba(12,152,168,.25),inset 0 2px 6px rgba(16,36,61,.1)}
+    #business-numbers-checklist .industry-select:focus{outline:none;border-color:#0C98A8;border-bottom-color:#006D7A;box-shadow:0 0 0 4px rgba(12,152,168,.18),0 10px 22px rgba(16,36,61,.16),0 3px 0 rgba(12,152,168,.3),inset 0 1px 0 rgba(255,255,255,.95)}
+    #business-numbers-checklist .answers-note{margin:1.1rem 0 0;text-align:center}
+    #business-numbers-checklist .checklist-area{padding:1.4rem 0 .6rem}
+    #business-numbers-checklist .checklist-area h2{margin:0 0 .4rem}
+    #business-numbers-checklist .check-row{display:grid;grid-template-columns:2rem minmax(0,1fr) auto auto;gap:.45rem .8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid #e5ddd2}
+    #business-numbers-checklist .check-num{color:#5C1A24;font-weight:400;font-size:1.05rem;min-width:1.7rem}
+    #business-numbers-checklist .check-text{font-size:1.05rem;text-align:left;min-width:0}
+    #business-numbers-checklist .check-row label{display:flex;gap:.45rem;align-items:center;padding:.5rem .8rem;border-radius:2rem;cursor:pointer;font-weight:600;white-space:nowrap}
+    #business-numbers-checklist .check-row .have{background:#e6f4f6;color:#006D7A}
+    #business-numbers-checklist .check-row .dont{background:#fdf0e2;color:#C65D00}
+    #business-numbers-checklist .check-row input{width:1.3rem;height:1.3rem;accent-color:#0C98A8}
+    #business-numbers-checklist .result-num{font-size:2.2rem;font-weight:800;color:#0C98A8;text-wrap:balance;margin:.4rem 0 1rem}
+    #business-numbers-checklist #business-numbers-checklist .bar-wrap{max-width:44rem;margin:0 auto 1.2rem;text-align:left}
+    #business-numbers-checklist .bar{display:flex;height:2.4rem;border-radius:2rem;overflow:hidden;background:#eee5d8;box-shadow:inset 0 0 0 1px rgba(16,36,61,.08)}
+    #business-numbers-checklist #business-numbers-checklist .bar-know{background:#0C98A8;width:0;transition:width .35s ease}
+    #business-numbers-checklist #business-numbers-checklist .bar-dont{background:#F58A1F;width:0;transition:width .35s ease}
+    #business-numbers-checklist #business-numbers-checklist .bar-labels{display:flex;justify-content:space-between;gap:1rem;margin-top:.55rem;font-weight:700}
+    #business-numbers-checklist #business-numbers-checklist .bar-labels .know{color:#006D7A}
+    #business-numbers-checklist #business-numbers-checklist .bar-labels .dont{color:#C65D00}
+    #business-numbers-checklist .area-result{display:flex;justify-content:space-between;max-width:28rem;margin:.35rem auto}
+    @media(max-width:700px){#business-numbers-checklist .check-hero h1{white-space:normal}#business-numbers-checklist .pick-grid{grid-template-columns:1fr}#business-numbers-checklist .check-row{grid-template-columns:2rem minmax(0,1fr)}#business-numbers-checklist .check-row label{grid-column:2;justify-self:start}}
+  
+#business-numbers-checklist{background:#f8f7f4;border-bottom:1px solid #e8e0d4}
+#business-numbers-checklist .check-hero h2{white-space:nowrap;font-size:clamp(1.35rem,3.1vw,2.55rem);line-height:1.08;margin:.2rem 0 .7rem;text-align:left}
+#business-numbers-checklist .check-hero h2 .teal{color:#0C98A8}
+#business-numbers-checklist .check-hero h2 .orange{color:#F58A1F}
+@media(max-width:700px){#business-numbers-checklist .check-hero h2{white-space:normal}}
+  </style>
 </head>
 <body>
 
@@ -119,13 +162,130 @@
 
   <main>
 
-    <!-- Business Numbers Checklist entry: first screen -->
-    <section aria-label="Business Numbers Checklist" style="background:#e6f4f6;border-bottom:1px solid #cfe3e6;padding:.85rem 0">
-      <div class="container" style="display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center;justify-content:space-between">
-        <p style="margin:0"><strong>Business Numbers Checklist:</strong> How well do you know your profit? Check one part, or all 6 parts together. See your number.</p>
-        <a href="checklist.html" class="btn btn-small">Check my numbers</a>
+
+    <!-- Business Numbers Checklist: full checklist first, home content below unchanged -->
+    <div id="business-numbers-checklist">
+<section class="check-hero"><div class="container narrow">
+      <p class="eyebrow">Business numbers checklist</p>
+      <h2>How well do <span class="orange">you know</span> your <span class="teal">Business Numbers</span>?</h2>
+      <p class="lead">Pick your industry. Pick your question. Check what you have. See your number.</p>
+      <div class="pick-grid">
+        <div class="pick-card"><label for="industry"><span class="step">1)</span> Your industry</label>
+        <select id="industry" class="industry-select">
+          <option value="">Choose your industry</option>
+          <option value="job">Plumbing</option>
+          <option value="job">HVAC</option>
+          <option value="job">Heating</option>
+          <option value="job">Drain &amp; sewer</option>
+          <option value="route">Septic services</option>
+          <option value="job">Roofing</option>
+          <option value="job">Electrical</option>
+          <option value="home">Residential cleaning</option>
+          <option value="contract">Commercial cleaning</option>
+          <option value="contract">Janitorial services</option>
+          <option value="job">Restoration services</option>
+          <option value="route">Snow removal</option>
+        </select></div>
+        <div class="pick-card"><label for="direction"><span class="step">2)</span> Your question</label>
+        <select id="direction" class="industry-select">
+          <option value="">Choose your question</option>
+          <option value="Profit">Profit: Do you know your profit?</option>
+          <option value="Marketing">Marketing: Do you know what brings you customers?</option>
+          <option value="Time">Time: Do you know where your time goes?</option>
+          <option value="Sales">Sales: Do you know why you win or lose a quote?</option>
+          <option value="Clients">Clients: Do you know your best clients?</option>
+          <option value="Supplies">Supplies: Do you know what supplies cost you?</option>
+          <option value="Complete">Complete test: all 6 parts together</option>
+        </select></div>
+      </div>
+      <p class="muted answers-note">Pick one part, or take the complete test: all 6 parts of your business numbers together. Your answers stay on this page.</p>
+    </div></section>
+    <section class="section checklist-area" hidden data-area-name="Profit">
+      <div class="container narrow">
+        <h2>Do you know your profit?</h2>
+          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Do I know my profit last month?</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="0"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">2)</span><span class="check-text">Do I know the profit for each job?</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="1"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">3)</span><span class="check-text">Do I know which jobs lose money?</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="2"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">4)</span><span class="check-text">Do I know the right price for my work?</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="3"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">5)</span><span class="check-text">Do I know my monthly P&amp;L?</span><label class="have"><input type="checkbox" class="have-box" data-area="0" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="0" data-item="4"> I don't know</label></div>
       </div>
     </section>
+    <section class="section checklist-area" hidden data-area-name="Time">
+      <div class="container narrow">
+        <h2>Do you know where your time goes?</h2>
+          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Do I know the hours for each job?</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="0"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">2)</span><span class="check-text">Do I know which jobs take too long?</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="1"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">3)</span><span class="check-text">Do I know my work hours each week?</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="2"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">4)</span><span class="check-text">Do I know the time I spend on quotes?</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="3"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">5)</span><span class="check-text">Do I know my schedule in one place?</span><label class="have"><input type="checkbox" class="have-box" data-area="1" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="1" data-item="4"> I don't know</label></div>
+      </div>
+    </section>
+    <section class="section checklist-area" hidden data-area-name="Marketing">
+      <div class="container narrow">
+        <h2>Do you know what brings you customers?</h2>
+          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Do I know which marketing brings customers?</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="0"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">2)</span><span class="check-text">Do I know the cost for one customer?</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="1"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">3)</span><span class="check-text">Do I know which leads become customers?</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="2"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">4)</span><span class="check-text">Do I know my marketing money last month?</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="3"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">5)</span><span class="check-text">Do I know which referrals become customers?</span><label class="have"><input type="checkbox" class="have-box" data-area="2" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="2" data-item="4"> I don't know</label></div>
+      </div>
+    </section>
+    <section class="section checklist-area" hidden data-area-name="Sales">
+      <div class="container narrow">
+        <h2>Do you know why you win or lose a quote?</h2>
+          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Do I know which quotes become jobs?</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="0"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">2)</span><span class="check-text">Do I know the true cost for each quote?</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="1"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">3)</span><span class="check-text">Do I know which open quotes need follow up?</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="2"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">4)</span><span class="check-text">Do I know my average job price?</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="3"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">5)</span><span class="check-text">Do I know which job sizes are worth my time?</span><label class="have"><input type="checkbox" class="have-box" data-area="3" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="3" data-item="4"> I don't know</label></div>
+      </div>
+    </section>
+    <section class="section checklist-area" hidden data-area-name="Clients">
+      <div class="container narrow">
+        <h2>Do you know your best clients?</h2>
+          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Do I know which clients come back?</span><label class="have"><input type="checkbox" class="have-box" data-area="4" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="4" data-item="0"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">2)</span><span class="check-text">Do I know my repeat clients each month?</span><label class="have"><input type="checkbox" class="have-box" data-area="4" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="4" data-item="1"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">3)</span><span class="check-text">Do I know my best clients by profit?</span><label class="have"><input type="checkbox" class="have-box" data-area="4" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="4" data-item="2"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">4)</span><span class="check-text">Do I know which clients stopped calling?</span><label class="have"><input type="checkbox" class="have-box" data-area="4" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="4" data-item="3"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">5)</span><span class="check-text">Do I know the money from each client?</span><label class="have"><input type="checkbox" class="have-box" data-area="4" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="4" data-item="4"> I don't know</label></div>
+      </div>
+    </section>
+    <section class="section checklist-area" hidden data-area-name="Supplies">
+      <div class="container narrow">
+        <h2>Do you know what supplies cost you?</h2>
+          <div class="check-row"><span class="check-num">1)</span><span class="check-text">Do I know the supply cost for each job?</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="0"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="0"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">2)</span><span class="check-text">Do I know my supply money last month?</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="1"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="1"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">3)</span><span class="check-text">Do I know which supplies to buy by the case?</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="2"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="2"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">4)</span><span class="check-text">Do I know where my receipts are?</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="3"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="3"> I don't know</label></div>
+          <div class="check-row"><span class="check-num">5)</span><span class="check-text">Do I know which supplies I waste?</span><label class="have"><input type="checkbox" class="have-box" data-area="5" data-item="4"> I know</label><label class="dont"><input type="checkbox" class="dont-box" data-area="5" data-item="4"> I don't know</label></div>
+      </div>
+    </section>
+    <section class="section cta" id="result-section" hidden><div class="container narrow center">
+      <h2>Your number</h2>
+      <p id="result" class="result-num">Check what you have. Your number will show here.</p>
+      <div class="bar-wrap" aria-label="Your result bar">
+        <div class="bar"><div class="bar-know" id="bar-know"></div><div class="bar-dont" id="bar-dont"></div></div>
+        <div class="bar-labels"><span class="know" id="bar-know-label">You know: 0%</span><span class="dont" id="bar-dont-label">You do not know yet: 0%</span></div>
+      </div>
+      <div id="area-results"></div>
+      <p id="weakest"></p>
+      <p id="program"></p>
+      <p>This is normal. Owners say it in their own words: "I'm realizing I don't know my numbers well enough."</p>
+      <p>Busy, fully booked, and still stressed about money. "But every month I was stressed about money and I couldn't figure out why."</p>
+      <p>Long hours, missing family time, and guessing whether you made money. That is why you overwork and stay stressed.</p>
+      <p>You do not need more hours. You need to know where you're at, with your numbers in one clear place.</p>
+      <p>Want to fix this? Apply here. For now, book a call and we look at your number together, step by step.</p>
+      <p>Data Confidence: I do the work with you, your business numbers in one dashboard and app.</p>
+      <!-- Apply button: for now it goes to Calendly. Replace this one link with the Typeform apply link later. -->
+      <a id="apply-button" href="https://calendly.com/alivemath/strategy-call" class="btn" target="_blank" rel="noopener">Book a call</a>
+    </div></section>
+    <section class="section"><div class="container narrow">
+      <h2>Questions</h2>
+        <h3>What does my % mean?</h3><p>It shows how much of your business you can see in numbers today. A low % is normal for busy owners. It shows where to start.</p>
+        <h3>Do you see my answers?</h3><p>No. Your answers stay on this page. Nothing is sent or saved.</p>
+        <h3>What do I do with my result?</h3><p>Book a call. We look at your weakest area first, profit first, and make a strategy to fix it.</p>
+    </div></section>
+    </div>
 
     <!-- ========== 1. HERO (main headline) ========== -->
     <section class="hero">
@@ -302,5 +462,52 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    const areas=["Profit","Time","Marketing","Sales","Clients","Supplies"];
+    function showBlock(){
+      const industry=document.getElementById('industry').value;
+      const direction=document.getElementById('direction').value;
+      document.querySelectorAll('.checklist-area').forEach(sec=>{
+        sec.hidden=!(industry&&direction&&(direction==='Complete'||sec.dataset.areaName===direction));
+      });
+      document.getElementById('result-section').hidden=!(industry&&direction);
+    }
+    document.getElementById('industry').addEventListener('change',e=>{
+      if(e.target.value)document.querySelectorAll('.word').forEach(s=>s.textContent=e.target.value);
+      showBlock();
+    });
+    document.getElementById('direction').addEventListener('change',()=>{showBlock();update();});
+    showBlock();
+    function update(changed){
+      if(changed&&changed.checked){
+        const other=changed.classList.contains('have-box')?'.dont-box':'.have-box';
+        document.querySelectorAll(other).forEach(b=>{if(b.dataset.area===changed.dataset.area&&b.dataset.item===changed.dataset.item)b.checked=false;});
+      }
+      const direction=document.getElementById('direction').value;
+      const selected=direction==='Complete'?areas.map((a,i)=>i):[areas.indexOf(direction)];
+      let have=0,answered=0;const per=areas.map(()=>({have:0,answered:0}));
+      document.querySelectorAll('.have-box:checked').forEach(b=>{if(selected.includes(+b.dataset.area)){have++;answered++;per[b.dataset.area].have++;per[b.dataset.area].answered++;}});
+      document.querySelectorAll('.dont-box:checked').forEach(b=>{if(selected.includes(+b.dataset.area)){answered++;per[b.dataset.area].answered++;}});
+      const result=document.getElementById('result');
+      if(!answered){document.getElementById('bar-know').style.width='0';document.getElementById('bar-dont').style.width='0';document.getElementById('bar-know-label').textContent='You know: 0%';document.getElementById('bar-dont-label').textContent='You do not know yet: 0%';result.textContent='Check what you have. Your number will show here.';document.getElementById('area-results').innerHTML='';document.getElementById('weakest').textContent='';document.getElementById('program').textContent='';return;}
+      const pct=Math.round(have/answered*100);
+      result.textContent='You are '+pct+'% confident in your business numbers.';document.getElementById('bar-know').style.width=pct+'%';document.getElementById('bar-dont').style.width=(100-pct)+'%';document.getElementById('bar-know-label').textContent='You know: '+pct+'%';document.getElementById('bar-dont-label').textContent='You do not know yet: '+(100-pct)+'%';
+      document.getElementById('area-results').innerHTML=areas.map((a,i)=>selected.includes(i)&&per[i].answered?'<div class="area-result"><span>'+a+'</span><strong>'+Math.round(per[i].have/per[i].answered*100)+'%</strong></div>':'').join('');
+      let weakest=-1,low=101;
+      per.forEach((p,i)=>{if(p.answered){const v=p.have/p.answered*100;if(v<low){low=v;weakest=i;}}});
+      document.getElementById('weakest').textContent=weakest>=0?'Start with '+areas[weakest].toLowerCase()+'. That is where owners save money first.':'';
+      const total=selected.length*5;
+      const weak=selected.filter(i=>per[i].answered===5&&per[i].have/per[i].answered<0.8).length;
+      let program='';
+      if(answered<total){program='Finish all '+total+' questions to see which program fits you. You answered '+answered+' of '+total+'.';}
+      else if(direction!=='Complete'){program=weak?'Your result fits Data Confidence: 1 or 2 questions, 3 months. We start with '+areas[weakest].toLowerCase()+', profit first.':'Your numbers are clear in this part. Data Confidence can keep them in one place: 1 or 2 questions, 3 months.';}
+      else if(weak===0){program='Your numbers are clear in all 6 parts. Data Confidence can keep them in one place: 1 or 2 questions, 3 months.';}
+      else if(weak<=2){program=weak+' of 6 parts need work first. Your result fits Data Confidence: 1 or 2 questions, 3 months.';}
+      else if(weak===3){program='3 of 6 parts need work first. Your result fits Data Insight: 3 questions, 6 months.';}
+      else{program=weak+' of 6 parts need work first. Your result fits Data Mastery: all 6 questions, 12 months.';}
+      document.getElementById('program').textContent=program;
+    }
+    document.querySelectorAll('.have-box,.dont-box').forEach(b=>b.addEventListener('change',()=>update(b)));
+    </script>
 </body>
 </html>
