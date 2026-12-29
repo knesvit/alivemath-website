@@ -17,18 +17,38 @@
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does my % mean?", "acceptedAnswer": {"@type": "Answer", "text": "It shows how much of your business you can see in numbers today. A low % is normal for busy owners. It shows where to start."}}, {"@type": "Question", "name": "Do you see my answers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your answers stay on this page. Nothing is sent or saved."}}, {"@type": "Question", "name": "What do I do with my result?", "acceptedAnswer": {"@type": "Answer", "text": "Book a call. We look at your weakest area first, profit first, and make a strategy to fix it."}}]}</script>
   <style>
-    .checklist-area h2{text-wrap:balance}
     [hidden]{display:none!important}
-    .pick-grid{display:grid;gap:1rem;max-width:28rem;margin:0 auto;text-align:left}
-    .industry-select{font-size:1.1rem;padding:.8rem;width:100%;max-width:28rem;border:2px solid #0C98A8;border-radius:.6rem;background:#fff}
-    .check-row{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;padding:.9rem 0;border-bottom:1px solid #e5ddd2}
-    .check-text{flex:1 1 100%;font-size:1.05rem}
-    .check-row label{display:flex;gap:.45rem;align-items:center;padding:.55rem .8rem;border-radius:.6rem;cursor:pointer;font-weight:600}
+    .hero{padding:2.2rem 0 1.4rem}
+    .hero .eyebrow{margin-bottom:.4rem}
+    .hero h1{white-space:nowrap;font-size:clamp(1.7rem,4.2vw,3.4rem);line-height:1.08;margin:.2rem 0 .7rem}
+    .hero h1 .teal{color:#0C98A8}
+    .hero .lead{margin:0 0 1.6rem}
+    .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:62rem;margin:0 auto;text-align:left}
+    .pick-card{background:#fff;border:1px solid #e8e0d4;border-radius:1.1rem;padding:1rem 1.1rem 1.15rem;box-shadow:0 10px 28px rgba(16,36,61,.08)}
+    .pick-card label{display:block;font-weight:800;color:#10243D;margin-bottom:.55rem}
+    .pick-card label .step{color:#F58A1F}
+    .industry-select{appearance:none;-webkit-appearance:none;font-size:1.05rem;font-weight:600;color:#10243D;padding:.95rem 2.8rem .95rem 1rem;width:100%;border:2px solid #d9e6e8;border-radius:.85rem;background:#fbfdfe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%230C98A8' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1rem center;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+    .industry-select:hover{border-color:#0C98A8}
+    .industry-select:focus{outline:none;border-color:#0C98A8;box-shadow:0 0 0 4px rgba(12,152,168,.18)}
+    .answers-note{margin:1.1rem 0 0;text-align:center}
+    .checklist-area{padding:1.4rem 0 .6rem}
+    .checklist-area h2{margin:0 0 .4rem}
+    .check-row{display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid #e5ddd2}
+    .check-text{flex:1 1 16rem;font-size:1.05rem}
+    .check-row label{display:flex;gap:.45rem;align-items:center;padding:.5rem .8rem;border-radius:2rem;cursor:pointer;font-weight:600}
     .check-row .have{background:#e6f4f6;color:#006D7A}
     .check-row .dont{background:#fdf0e2;color:#C65D00}
-    .check-row input{width:1.35rem;height:1.35rem;accent-color:#0C98A8}
-    .result-num{font-size:3rem;font-weight:800;color:#0C98A8;text-wrap:balance}
+    .check-row input{width:1.3rem;height:1.3rem;accent-color:#0C98A8}
+    .result-num{font-size:2.2rem;font-weight:800;color:#0C98A8;text-wrap:balance;margin:.4rem 0 1rem}
+    .bar-wrap{max-width:44rem;margin:0 auto 1.2rem;text-align:left}
+    .bar{display:flex;height:2.4rem;border-radius:2rem;overflow:hidden;background:#eee5d8;box-shadow:inset 0 0 0 1px rgba(16,36,61,.08)}
+    .bar-know{background:#0C98A8;width:0;transition:width .35s ease}
+    .bar-dont{background:#F58A1F;width:0;transition:width .35s ease}
+    .bar-labels{display:flex;justify-content:space-between;gap:1rem;margin-top:.55rem;font-weight:700}
+    .bar-labels .know{color:#006D7A}
+    .bar-labels .dont{color:#C65D00}
     .area-result{display:flex;justify-content:space-between;max-width:28rem;margin:.35rem auto}
+    @media(max-width:700px){.hero h1{white-space:normal}.pick-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -40,10 +60,10 @@
   <main>
     <section class="hero"><div class="container narrow">
       <p class="eyebrow">Business numbers checklist</p>
-      <h1>How well do you know your business numbers?</h1>
+      <h1>How well do you know your <span class="teal">Business Numbers</span>?</h1>
       <p class="lead">Pick your industry. Pick your question. Check what you have. See your number.</p>
       <div class="pick-grid">
-        <p><label for="industry"><strong>1) Your industry</strong></label><br>
+        <div class="pick-card"><label for="industry"><span class="step">1)</span> Your industry</label>
         <select id="industry" class="industry-select">
           <option value="">Choose your industry</option>
           <option value="job">Plumbing</option>
@@ -58,8 +78,8 @@
           <option value="contract">Janitorial services</option>
           <option value="job">Restoration services</option>
           <option value="route">Snow removal</option>
-        </select></p>
-        <p><label for="direction"><strong>2) Your question</strong></label><br>
+        </select></div>
+        <div class="pick-card"><label for="direction"><span class="step">2)</span> Your question</label>
         <select id="direction" class="industry-select">
           <option value="">Choose your question</option>
           <option value="Profit">Profit: Do you know your profit?</option>
@@ -68,9 +88,9 @@
           <option value="Sales">Sales: Do you know why you win or lose a quote?</option>
           <option value="Clients">Clients: Do you know your best clients?</option>
           <option value="Supplies">Supplies: Do you know what supplies cost you?</option>
-        </select></p>
+        </select></div>
       </div>
-      <p class="muted">Your answers stay on this page.</p>
+      <p class="muted answers-note">Your answers stay on this page.</p>
     </div></section>
     <section class="section checklist-area" hidden data-area-name="Profit">
       <div class="container narrow">
@@ -135,6 +155,10 @@
     <section class="section cta" id="result-section" hidden><div class="container narrow center">
       <h2>Your number</h2>
       <p id="result" class="result-num">Check what you have. Your number will show here.</p>
+      <div class="bar-wrap" aria-label="Your result bar">
+        <div class="bar"><div class="bar-know" id="bar-know"></div><div class="bar-dont" id="bar-dont"></div></div>
+        <div class="bar-labels"><span class="know" id="bar-know-label">You know: 0%</span><span class="dont" id="bar-dont-label">You do not know yet: 0%</span></div>
+      </div>
       <div id="area-results"></div>
       <p id="weakest"></p>
       <p>Book a call and we make a strategy to fix this, step by step.</p>
@@ -179,9 +203,9 @@
       document.querySelectorAll('.have-box:checked').forEach(b=>{have++;answered++;per[b.dataset.area].have++;per[b.dataset.area].answered++;});
       document.querySelectorAll('.dont-box:checked').forEach(b=>{answered++;per[b.dataset.area].answered++;});
       const result=document.getElementById('result');
-      if(!answered){result.textContent='Check what you have. Your number will show here.';document.getElementById('area-results').innerHTML='';document.getElementById('weakest').textContent='';return;}
+      if(!answered){document.getElementById('bar-know').style.width='0';document.getElementById('bar-dont').style.width='0';document.getElementById('bar-know-label').textContent='You know: 0%';document.getElementById('bar-dont-label').textContent='You do not know yet: 0%';result.textContent='Check what you have. Your number will show here.';document.getElementById('area-results').innerHTML='';document.getElementById('weakest').textContent='';return;}
       const pct=Math.round(have/answered*100);
-      result.textContent='You are '+pct+'% confident in your business numbers.';
+      result.textContent='You are '+pct+'% confident in your business numbers.';document.getElementById('bar-know').style.width=pct+'%';document.getElementById('bar-dont').style.width=(100-pct)+'%';document.getElementById('bar-know-label').textContent='You know: '+pct+'%';document.getElementById('bar-dont-label').textContent='You do not know yet: '+(100-pct)+'%';
       document.getElementById('area-results').innerHTML=areas.map((a,i)=>per[i].answered?'<div class="area-result"><span>'+a+'</span><strong>'+Math.round(per[i].have/per[i].answered*100)+'%</strong></div>':'').join('');
       let weakest=-1,low=101;
       per.forEach((p,i)=>{if(p.answered){const v=p.have/p.answered*100;if(v<low){low=v;weakest=i;}}});
