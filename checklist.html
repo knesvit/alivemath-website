@@ -91,9 +91,10 @@
           <option value="Sales">Sales: Do you know why you win or lose a quote?</option>
           <option value="Clients">Clients: Do you know your best clients?</option>
           <option value="Supplies">Supplies: Do you know what supplies cost you?</option>
+          <option value="Complete">Complete test: all 6 parts together</option>
         </select></div>
       </div>
-      <p class="muted answers-note">Your answers stay on this page.</p>
+      <p class="muted answers-note">Pick one part, or take the complete test: all 6 parts of your business numbers together. Your answers stay on this page.</p>
     </div></section>
     <section class="section checklist-area" hidden data-area-name="Profit">
       <div class="container narrow">
@@ -164,6 +165,7 @@
       </div>
       <div id="area-results"></div>
       <p id="weakest"></p>
+      <p id="program"></p>
       <p>This is normal. Owners say it in their own words: "I'm realizing I don't know my numbers well enough."</p>
       <p>Busy, fully booked, and still stressed about money. "But every month I was stressed about money and I couldn't figure out why."</p>
       <p>Long hours, missing family time, and guessing whether you made money. That is why you overwork and stay stressed.</p>
@@ -192,7 +194,7 @@
       const industry=document.getElementById('industry').value;
       const direction=document.getElementById('direction').value;
       document.querySelectorAll('.checklist-area').forEach(sec=>{
-        sec.hidden=!(industry&&direction&&sec.dataset.areaName===direction);
+        sec.hidden=!(industry&&direction&&(direction==='Complete'||sec.dataset.areaName===direction));
       });
       document.getElementById('result-section').hidden=!(industry&&direction);
     }
@@ -200,24 +202,36 @@
       if(e.target.value)document.querySelectorAll('.word').forEach(s=>s.textContent=e.target.value);
       showBlock();
     });
-    document.getElementById('direction').addEventListener('change',showBlock);
+    document.getElementById('direction').addEventListener('change',()=>{showBlock();update();});
     showBlock();
     function update(changed){
       if(changed&&changed.checked){
         const other=changed.classList.contains('have-box')?'.dont-box':'.have-box';
         document.querySelectorAll(other).forEach(b=>{if(b.dataset.area===changed.dataset.area&&b.dataset.item===changed.dataset.item)b.checked=false;});
       }
+      const direction=document.getElementById('direction').value;
+      const selected=direction==='Complete'?areas.map((a,i)=>i):[areas.indexOf(direction)];
       let have=0,answered=0;const per=areas.map(()=>({have:0,answered:0}));
-      document.querySelectorAll('.have-box:checked').forEach(b=>{have++;answered++;per[b.dataset.area].have++;per[b.dataset.area].answered++;});
-      document.querySelectorAll('.dont-box:checked').forEach(b=>{answered++;per[b.dataset.area].answered++;});
+      document.querySelectorAll('.have-box:checked').forEach(b=>{if(selected.includes(+b.dataset.area)){have++;answered++;per[b.dataset.area].have++;per[b.dataset.area].answered++;}});
+      document.querySelectorAll('.dont-box:checked').forEach(b=>{if(selected.includes(+b.dataset.area)){answered++;per[b.dataset.area].answered++;}});
       const result=document.getElementById('result');
-      if(!answered){document.getElementById('bar-know').style.width='0';document.getElementById('bar-dont').style.width='0';document.getElementById('bar-know-label').textContent='You know: 0%';document.getElementById('bar-dont-label').textContent='You do not know yet: 0%';result.textContent='Check what you have. Your number will show here.';document.getElementById('area-results').innerHTML='';document.getElementById('weakest').textContent='';return;}
+      if(!answered){document.getElementById('bar-know').style.width='0';document.getElementById('bar-dont').style.width='0';document.getElementById('bar-know-label').textContent='You know: 0%';document.getElementById('bar-dont-label').textContent='You do not know yet: 0%';result.textContent='Check what you have. Your number will show here.';document.getElementById('area-results').innerHTML='';document.getElementById('weakest').textContent='';document.getElementById('program').textContent='';return;}
       const pct=Math.round(have/answered*100);
       result.textContent='You are '+pct+'% confident in your business numbers.';document.getElementById('bar-know').style.width=pct+'%';document.getElementById('bar-dont').style.width=(100-pct)+'%';document.getElementById('bar-know-label').textContent='You know: '+pct+'%';document.getElementById('bar-dont-label').textContent='You do not know yet: '+(100-pct)+'%';
-      document.getElementById('area-results').innerHTML=areas.map((a,i)=>per[i].answered?'<div class="area-result"><span>'+a+'</span><strong>'+Math.round(per[i].have/per[i].answered*100)+'%</strong></div>':'').join('');
+      document.getElementById('area-results').innerHTML=areas.map((a,i)=>selected.includes(i)&&per[i].answered?'<div class="area-result"><span>'+a+'</span><strong>'+Math.round(per[i].have/per[i].answered*100)+'%</strong></div>':'').join('');
       let weakest=-1,low=101;
       per.forEach((p,i)=>{if(p.answered){const v=p.have/p.answered*100;if(v<low){low=v;weakest=i;}}});
       document.getElementById('weakest').textContent=weakest>=0?'Start with '+areas[weakest].toLowerCase()+'. That is where owners save money first.':'';
+      const total=selected.length*5;
+      const weak=selected.filter(i=>per[i].answered===5&&per[i].have/per[i].answered<0.8).length;
+      let program='';
+      if(answered<total){program='Finish all '+total+' questions to see which program fits you. You answered '+answered+' of '+total+'.';}
+      else if(direction!=='Complete'){program=weak?'Your result fits Data Confidence: 1 or 2 questions, 3 months. We start with '+areas[weakest].toLowerCase()+', profit first.':'Your numbers are clear in this part. Data Confidence can keep them in one place: 1 or 2 questions, 3 months.';}
+      else if(weak===0){program='Your numbers are clear in all 6 parts. Data Confidence can keep them in one place: 1 or 2 questions, 3 months.';}
+      else if(weak<=2){program=weak+' of 6 parts need work first. Your result fits Data Confidence: 1 or 2 questions, 3 months.';}
+      else if(weak===3){program='3 of 6 parts need work first. Your result fits Data Insight: 3 questions, 6 months.';}
+      else{program=weak+' of 6 parts need work first. Your result fits Data Mastery: all 6 questions, 12 months.';}
+      document.getElementById('program').textContent=program;
     }
     document.querySelectorAll('.have-box,.dont-box').forEach(b=>b.addEventListener('change',()=>update(b)));
   </script>
