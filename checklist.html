@@ -32,7 +32,7 @@
     .industry-select:hover{border-color:#0C98A8;border-bottom-color:#0C98A8;transform:translateY(-1px);box-shadow:0 12px 24px rgba(16,36,61,.17),0 4px 0 rgba(12,152,168,.28),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -8px 14px rgba(12,152,168,.1)}
     .industry-select:active{transform:translateY(2px);box-shadow:0 4px 10px rgba(16,36,61,.14),0 1px 0 rgba(12,152,168,.25),inset 0 2px 6px rgba(16,36,61,.1)}
     .industry-select:focus{outline:none;border-color:#0C98A8;border-bottom-color:#006D7A;box-shadow:0 0 0 4px rgba(12,152,168,.18),0 10px 22px rgba(16,36,61,.16),0 3px 0 rgba(12,152,168,.3),inset 0 1px 0 rgba(255,255,255,.95)}
-    .answers-note{margin:2.4rem 0 0;text-align:left;line-height:1.75;font-size:1.2rem}.answers-note span{display:block}
+    .answers-note{margin:2.4rem 0 0;text-align:left;line-height:1.75;font-size:1.2rem}.answers-note span{display:block}.answers-note a{color:#006D7A;font-weight:700;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}.answers-note a:hover{color:#F58A1F}
     .checklist-area{padding:1.4rem 0 .6rem}
     .checklist-area h2{margin:0 0 .4rem}
     .check-row{display:grid;grid-template-columns:2rem minmax(0,28rem) auto auto;justify-content:start;margin-left:3rem;gap:.45rem .8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid #e5ddd2}
@@ -93,7 +93,7 @@
           <option value="Complete">Complete test: all 6 parts together</option>
         </select></div>
       </div>
-      <p class="muted answers-note"><span>Pick one part, or take the complete test: all 6 parts of your business numbers together.</span><span>Your answers stay on this page.</span></p>
+      <p class="muted answers-note"><span>Pick one part, or take the <a href="#" class="complete-test-link">complete test</a>: all 6 parts of your business numbers together.</span><span>Your answers stay on this page.</span></p>
     </div></section>
     <section class="section checklist-area" hidden data-area-name="Profit">
       <div class="container narrow">
@@ -193,15 +193,16 @@
       const industry=document.getElementById('industry').value;
       const direction=document.getElementById('direction').value;
       document.querySelectorAll('.checklist-area').forEach(sec=>{
-        sec.hidden=!(industry&&direction&&(direction==='Complete'||sec.dataset.areaName===direction));
+        sec.hidden=!((direction==='Complete')||(industry&&direction&&sec.dataset.areaName===direction));
       });
-      document.getElementById('result-section').hidden=!(industry&&direction);
+      document.getElementById('result-section').hidden=!((direction==='Complete')||(industry&&direction));
     }
     document.getElementById('industry').addEventListener('change',e=>{
       if(e.target.value)document.querySelectorAll('.word').forEach(s=>s.textContent=e.target.value);
       showBlock();
     });
     document.getElementById('direction').addEventListener('change',()=>{showBlock();update();});
+    document.querySelectorAll('.complete-test-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const d=document.getElementById('direction');d.value='Complete';showBlock();update();const first=document.querySelector('.checklist-area:not([hidden])');if(first)first.scrollIntoView({behavior:'smooth',block:'start'});}));
     showBlock();
     function update(changed){
       if(changed&&changed.checked){
